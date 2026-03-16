@@ -132,6 +132,12 @@
 \def\fps@figure{htbp}
 \makeatother
 
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
 
 
 
@@ -292,7 +298,7 @@ entire United States - shoutout ECON470!), create new variables that are
 functions of existing variables (like computing speed from distance and
 time), and calculating a set of summary statistics (counts and means).
 
-\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-note-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title={For The Project}, colback=white, arc=.35mm, toprule=.15mm]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title={For The Project}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-note-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-note-color!10!white, toprule=.15mm]
 
 I imagine that, for our research, we will rarely be transforming our
 data to narrow in on certain observations or variables. But, for the
@@ -498,6 +504,13 @@ researchers, developers, engineers, and code enthusiasts when they use a
 coding platform that doesn't have real-time collaboration (like R
 Studio). Using GitHub is free and easy to use.
 
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-tip-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, toprule=.15mm]
+
+This is an important reminder that all commands described in this
+section are \hl{case-sensitive}. Watch for typos.
+
+\end{tcolorbox}
+
 \section*{Repositories: Code Storage
 Banks}\label{repositories-code-storage-banks}
 \addcontentsline{toc}{section}{Repositories: Code Storage Banks}
@@ -517,7 +530,7 @@ You're free to skip this part, since we've already made one together. If
 you want to know what README and .gitignore are, I explain it here
 though.
 
-\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-note-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Click to expand text}, colback=white, arc=.35mm, toprule=.15mm]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Click to expand text}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-note-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-note-color!10!white, toprule=.15mm]
 
 Making a repo is very easy. Simply go to the dashboard or ``Home'' on
 your account and click on the green button that says ``New'' at the top
@@ -573,7 +586,7 @@ Studio}\label{syncing-your-repo-to-r-studio}
 We've also gone over syncing the repo to R Studio together, but this is
 here if you need to run it back.
 
-\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-note-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Click to expand text}, colback=white, arc=.35mm, toprule=.15mm]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Click to expand text}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-note-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-note-color!10!white, toprule=.15mm]
 
 To sync your repo to your computer, you must first sync your entire
 GitHub account to R Studio.
@@ -633,33 +646,368 @@ Studio and follow these steps:
 
 \end{tcolorbox}
 
-\subsection*{Commits: ``Declaring'' The
+\section*{Commits: ``Declaring'' The
 Change}\label{commits-declaring-the-change}
-\addcontentsline{toc}{subsection}{Commits: ``Declaring'' The Change}
+\addcontentsline{toc}{section}{Commits: ``Declaring'' The Change}
 
-Before you export something to your repo, you must first
-\textbf{commit}. You can think of commits as ``save points'' in your
-project's history. Commits are accompanied with a message to let other
+\markright{Commits: ``Declaring'' The Change}
+
+Before you export something to your repo, you must first \textbf{commit}
+it. You can think of commits as ``save points'' in your project's
+history. Commits are accompanied with a message to let other
 collaborators know what you're adding or changing in the repo. In the
-example picture below, the messages are in between the name of the file
-on the left and the time of the commit on the right:
+example repo below, the messages are in between the name of the file on
+the left and the time of the commit on the right:
 
 \begin{center}
-\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{images/github7.png}
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{images/github7.png}
 \end{center}
 
-Intuitively, this means that a collaborative workflow will involve some
-team member exporting code to the repo for other members to later
-import, manipulate as they need to, and export back to the repo. If you
-haven't guessed already, there are two conditions for this type of
-collaboration to work.
+Before you commit, you can see what you'd be sending to the repo in the
+environment pane under the ``Git'' tab.
 
-First is that your code should be polished and correct. Obviously, you
-should not be exporting code to a repo that doesn't work. Otherwise,
-this will lead to massive headaches for other people
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Don't see it?}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-note-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-note-color!10!white, toprule=.15mm]
 
-First is that the code \emph{has} to be reproducible: I should be able
-to import your code and run it without errors.
+Go to ``Tools \textgreater{} Project Options\ldots{}''
+
+From here, go to ``Git/SVN'' and change the Version Control system from
+``\{none\}'' to ``Git''. This will restart your R Studio.
+
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{images/github8.png}
+
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{images/github9.png}
+\end{center}
+
+There are two ways to commit to GitHub:
+
+\subsubsection*{Using the Git tab in the environment
+pane}\label{using-the-git-tab-in-the-environment-pane}
+\addcontentsline{toc}{subsubsection}{Using the Git tab in the
+environment pane}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Click the ``Staged'' checkbox next to the name of the files you want
+  to commit. Unchecked files will remain unstaged and will not be part
+  of the commit.
+\item
+  Click the ``Commit'' button (the icon of white documents with a green
+  checkmark). A new ``Review Changes'' window will open.
+\end{enumerate}
+
+\begin{center}
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{images/github10.png}
+\end{center}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\item
+  In the new window, type a clear and descriptive message in the
+  ``Commit message'' text box that summarizes the changes you are
+  committing.
+\item
+  Click the ``Commit'' button. A summary of the commit will appear.
+\end{enumerate}
+
+\subsubsection*{Committing in the RStudio
+terminal}\label{committing-in-the-rstudio-terminal}
+\addcontentsline{toc}{subsubsection}{Committing in the RStudio terminal}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Go to the ``Terminal'' tab in the console pane.
+\item
+  Use the \texttt{git\ add} command followed by the specific file path.
+  For example:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{git\ add\ file1.R} (if the file is in your main directory)
+  \item
+    \texttt{git\ add\ data/surveys.csv} (if the file is in a subfolder)
+  \item
+    \texttt{git\ add\ .} (if you want to commit EVERYTHING)
+  \end{itemize}
+\item
+  Stage the commit using this command:
+  \texttt{git\ commit\ -m\ "Your\ message"}
+\end{enumerate}
+
+\section*{Push: Exporting The Change}\label{push-exporting-the-change}
+\addcontentsline{toc}{section}{Push: Exporting The Change}
+
+\markright{Push: Exporting The Change}
+
+After you commit, you \textbf{push}, or export, your things to the repo.
+You can either do this by clicking the Push button (the green up arrow)
+in the Git pane or by simply typing in the terminal:
+\texttt{git\ push\ -u\ origin\ main}
+
+It is standard practice to commit often (every 1-2 hours or per
+functional change) and push at least once per session or whenever a task
+is completed. \textbf{Commit often, push only when done.}
+
+\section*{Pull: Importing The Change}\label{pull-importing-the-change}
+\addcontentsline{toc}{section}{Pull: Importing The Change}
+
+\markright{Pull: Importing The Change}
+
+When you no longer have the most recent version of the project (someone
+committed and pushed a change before you), you \textbf{pull}, or import,
+those changes to your local computer. Pulling is just as simple as
+pushing. You can either click the Pull button (the blue down arrow) in
+the Git pane or by simply typing in the terminal: \texttt{git\ pull}
+
+\section*{Oopsies! I pushed something I wasn't supposed
+to.}\label{oopsies-i-pushed-something-i-wasnt-supposed-to.}
+\addcontentsline{toc}{section}{Oopsies! I pushed something I wasn't
+supposed to.}
+
+\markright{Oopsies! I pushed something I wasn't supposed to.}
+
+To remove a file from GitHub, you must use the \texttt{rm} command.
+
+To remove a single file: \texttt{git\ rm\ filename.txt} (if it's in a
+subfolder, specify the file path instead)
+
+To stop GitHub from tracking a file, but you want to keep the local copy
+(e.g., if you want to add it to .gitignore later):
+\texttt{git\ rm\ -\/-cached\ filename.txt} (again, specify the subfolder
+if needed)
+
+Next, just commit and push.
+
+\section*{Conclusion}\label{conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+\markright{Conclusion}
+
+There is a lot more functionality to GitHub than is described here. I
+mostly told you the bare minimum of how to use it, and you don't need to
+know more for the scope of our project. GitHub will undoubtedly be an
+essential tool for our project, but there are some clear rules that we
+must set, both when using it and beyond, that we must establish. Go to
+the next section to see.
+
+\bookmarksetup{startatroot}
+
+\chapter*{Establishing Ground Rules}\label{sec-rules}
+\addcontentsline{toc}{chapter}{Establishing Ground Rules}
+
+\markboth{Establishing Ground Rules}{Establishing Ground Rules}
+
+\begin{center}
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{images/rules.jpg}
+\end{center}
+
+As you may have already guessed, GitHub offers a collaborative workflow
+where one person pushes an updated version of a project to a repo, the
+other pulls and builds on that version, and vice versa. From the way
+``push'' and ``pull'' were termed, it is indeed a tug-of-war that
+ultimately leads to a complete project. But, the fact that neither
+GitHub nor R Studio allows for real-time collaboration complicates
+things. If I push broken code, it not only pollutes the Git history
+(which should be clean to have an accurate timeline), but you'll pull
+the latest changes that won't work unless you (or I) fix my mistake.
+Obviously, this is incredibly inefficient because 1.) you'd have to let
+me know that the code is broken or fix it yourself (which isn't always
+possible) and 2.) one of us has to commit and push these changes again,
+polluting our history even more.
+
+Code is extremely case-sensitive. This means that with using GitHub
+comes the responsibility of pushing code that \emph{works}. In our
+setup, the repo will be our ``source of truth.'' I establish these rules
+to not only streamline our project, but to avoid major headaches with
+code that doesn't work.
+
+\section*{Rule 1: All pushed code will be optimized and
+functional}\label{rule-1-all-pushed-code-will-be-optimized-and-functional}
+\addcontentsline{toc}{section}{Rule 1: All pushed code will be optimized
+and functional}
+
+\markright{Rule 1: All pushed code will be optimized and functional}
+
+``Optimized'' means that the code is neat and concise. In other words,
+no R scripts should have 2 or more chunks of code that have identical
+functions. By keeping things short, it will be easy for all parties to
+follow along. This does not mean that any code we push is final. Of
+course, it is always okay to push ``works in progress,'' but the code
+should still work and be clean enough for someone else to understand.
+
+To put it simply, all pushes will be atomic. This means that each push
+should represent one logical step forward, never backward. We will avoid
+``mega-pushes'' where one of us changes 50 files across 10 different R
+scripts at once.
+
+\section*{Rule 2: All pushed code will be
+reproducible}\label{rule-2-all-pushed-code-will-be-reproducible}
+\addcontentsline{toc}{section}{Rule 2: All pushed code will be
+reproducible}
+
+\markright{Rule 2: All pushed code will be reproducible}
+
+This is arguably the most important rule. In coding,
+\textbf{reproducibility} means that I should be able to run your exact
+code on my computer without errors. Code doesn't just have to be broken
+for it to be un-reproducible. Even using file paths unique to your
+computer to \textbf{read} (import) or \textbf{write} (export) .csv or
+.xlsx files can make un-reproducible code.
+
+For example, say I read a csv from my iCloud drive using this file path:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"/Users/mwkang/Library/Mobile Documents/com\textasciitilde{}apple\textasciitilde{}CloudDocs/statistical\_tools/data/ling{-}data.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Immediately, all code wouldn't work for you because the file path for
+your iCloud drive is different from mine.
+
+Therefore, we will use what's called a \textbf{relative path}. This is a
+file path that specifies a location of a file in relation to the current
+\textbf{working directory}. A working directory is the active folder
+where R Studio currently operates and executes commands. Put it another
+way: if the project is a house, the working directory is the room you're
+currently standing in. If you say ``pick up the book,'' it only works if
+the book is in the same room as you. Relative paths are directions from
+that room.
+
+How do you know what your working directory is? Simply type
+\texttt{getwd()} in the R console and the last folder in the path is
+your working directory. It should always be set to whatever folder the
+.Rproj file is in (in our case, it's ``ling\_data'').
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{My working directory isn't the main folder?}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-note-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-note-color!10!white, toprule=.15mm]
+
+Go to the folder with the .Rproj in the output pane. Click ``More'' (the
+blue gear icon), then ``Set As Working Directory''.
+
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{images/rules2.png}
+
+\end{tcolorbox}
+
+Going back to the example, if I read the csv using the relative path and
+everyone's working directory is set correctly:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"data/ling{-}data.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Not only does this shorten the code, it will also work for all parties,
+assuming everyone has a folder named ``data'' with the csv inside. Using
+relative paths requires that everyone has the same \textbf{directory},
+or folder structure, which leads us to rule 3.
+
+\section*{Rule 3: All parties will use the same
+directory}\label{rule-3-all-parties-will-use-the-same-directory}
+\addcontentsline{toc}{section}{Rule 3: All parties will use the same
+directory}
+
+\markright{Rule 3: All parties will use the same directory}
+
+For us to be in the same room, we have to be in the same house.
+Therefore, our directories have to be the same for our code to work. I
+already have the directory for the pilot test set up in GitHub, so you
+can just pull from the repo to access it. But, the entire directory
+should look like this:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ling\_data}
+\NormalTok{|   README.md}
+\NormalTok{|   LD\_data.Rproj}
+\NormalTok{|}
+\NormalTok{|{-}{-}{-}data (not to be tracked by Git)}
+\NormalTok{|   |  input}
+\NormalTok{|   |  output}
+\NormalTok{|}
+\NormalTok{|{-}{-}{-}main\_study}
+\NormalTok{|   |{-}{-}{-}data{-}code}
+\NormalTok{|   |{-}{-}{-}analysis}
+\NormalTok{|   |{-}{-}{-}results}
+\NormalTok{|   |   final{-}write.pdf}
+\NormalTok{|}
+\NormalTok{|{-}{-}{-}pilot\_study}
+\NormalTok{|   |{-}{-}{-}round{-}1}
+\NormalTok{|   |   |{-}{-}{-}data{-}code}
+\NormalTok{|   |   |{-}{-}{-}analysis}
+\NormalTok{|   |   |{-}{-}{-}results}
+\NormalTok{|   |}
+\NormalTok{|   |{-}{-}{-}round{-}2}
+\NormalTok{|   |   |{-}{-}{-}data{-}code}
+\NormalTok{|   |   |{-}{-}{-}analysis}
+\NormalTok{|   |   |{-}{-}{-}results}
+\NormalTok{|   |}
+\NormalTok{|   |{-}{-}{-}round{-}3}
+\NormalTok{|   |   |{-}{-}{-}data{-}code}
+\NormalTok{|   |   |{-}{-}{-}analysis}
+\NormalTok{|   |   |{-}{-}{-}results}
+\NormalTok{|   |}
+\NormalTok{|   |{-}{-}{-}round{-}f}
+\NormalTok{|   |   |{-}{-}{-}data{-}code}
+\NormalTok{|   |   |{-}{-}{-}analysis}
+\NormalTok{|   |   |{-}{-}{-}results}
+\NormalTok{|}
+\end{Highlighting}
+\end{Shaded}
+
+Going through each folder one-by-one:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \ul{data}: Under ``input'' is where all of the raw data files are
+  going to be, both for the pilot and main studies. Under ``output'' is
+  where all of the clean data files are going to be. We want to make
+  sure that the data folder is not in the repo, for participant privacy
+  and because it's redundant.
+\item
+  \ul{data-code}: All code that corresponds to cleaning the dataset and
+  exporting it to the ``output'' folder will be here.
+\item
+  \ul{analysis}: All code where we analyzed the data or made visuals
+  will be stored here.
+\item
+  \ul{results}: If we want to export the visuals as a .png or .pdf, they
+  will be stored here. Final write-ups and drafts will also be stored
+  here.
+\end{enumerate}
+
+Structuring our directory like this is simple and neat. We won't have to
+create new folders with this directory structure.
+
+\section*{Rule 4: No spaces in file
+names}\label{rule-4-no-spaces-in-file-names}
+\addcontentsline{toc}{section}{Rule 4: No spaces in file names}
+
+\markright{Rule 4: No spaces in file names}
+
+While spaces won't really be an issue when reading files in R Studio, it
+is taboo to put spaces in file names. Whenever there NEEDS to be a
+space, stick to using hyphens.
+
+\section*{Rule 5: Separate code for data analysis
+accordingly}\label{rule-5-separate-code-for-data-analysis-accordingly}
+\addcontentsline{toc}{section}{Rule 5: Separate code for data analysis
+accordingly}
+
+\markright{Rule 5: Separate code for data analysis accordingly}
+
+When we analyze data or make visuals, we don't want all of our code to
+be in a single R script. Not only will it be super long, but it will be
+hard to track errors or redundancies. If you have an R script where one
+chunk of code is for power analysis and another is for item-to-item
+correlations, separate them into two different R scripts.
 
 \part{Pilot Test}
 
@@ -874,7 +1222,7 @@ understand the mathematical logic.
 Basically, power is just 1 minus the probability of a Type II error. Put
 it another way, power is the ``sensitivity'' of our hypothesis test.
 
-\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{The Microscope Analogy}, colback=white, arc=.35mm, toprule=.15mm]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{The Microscope Analogy}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-tip-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, toprule=.15mm]
 
 There are many ways to adjust a microscope to get a clearer view of tiny
 objects, like turning coarse and fine adjustment knobs to get a sharper
@@ -1026,7 +1374,7 @@ In our pilot test design, the goal of calculating item-to-item
 correlations and total-item correlations is to find and eliminate items
 that are collinear (aka duplicates).
 
-\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip}, colback=white, arc=.35mm, toprule=.15mm]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-tip-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, toprule=.15mm]
 
 In our study, just think of collinearity as ``statements in the Likert
 scale that communicate the same, exact thing.''
@@ -1104,7 +1452,7 @@ To run the power analysis just takes one line of code, which uses
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{current\_pwr }\OtherTok{\textless{}{-}} \FunctionTok{pwr.r.test}\NormalTok{(}\AttributeTok{n =}\NormalTok{ current\_n, }\AttributeTok{r =}\NormalTok{ current\_r, }\AttributeTok{sig.level =} \FloatTok{0.05}\NormalTok{)}\SpecialCharTok{$}\NormalTok{power}
+\NormalTok{a\_priori\_pwr }\OtherTok{\textless{}{-}} \FunctionTok{pwr.r.test}\NormalTok{(}\AttributeTok{n =}\NormalTok{ current\_n, }\AttributeTok{r =}\NormalTok{ current\_r, }\AttributeTok{sig.level =} \FloatTok{0.05}\NormalTok{)}\SpecialCharTok{$}\NormalTok{power}
 \end{Highlighting}
 \end{Shaded}
 
@@ -1125,7 +1473,7 @@ What do we get by running this?
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{print}\NormalTok{(current\_pwr)}
+\FunctionTok{print}\NormalTok{(a\_priori\_pwr)}
 \CommentTok{\#\textgreater{} [1] 0.326}
 \end{Highlighting}
 \end{Shaded}
@@ -1180,33 +1528,33 @@ becomes larger, regardless of the population's original distribution
 shape. We can do a simple thought experiment, then. If we got all
 American college students to take our survey, regardless of whether the
 items actually reflected linguistic indifference or not, you will see
-that the frequency of people choosing the midpoint of our 6-point scale
-(3 = slightly disagree or 4 = slightly agree) is largest compared to
-``extreme'' answers (1 = strongly disagree or 6 - strongly agree) since
-people are less likely to feel that strongly about our statements. Don't
-believe me? You can even simulate this
+that the frequency of people choosing the midpoint of our 7-point scale
+(4 = neither agree nor disagree) is largest compared to ``extreme''
+answers (1 = strongly disagree or 7 = strongly agree) since people are
+less likely to feel that strongly about our statements. Don't believe
+me? You can even simulate this
 \href{https://onlinestatbook.com/stat_sim/sampling_dist/}{here}.
 
-So we established that the midpoint of the 6-point scale (which is 3.5)
-is the theoretical population mean for each item. Taking the midpoint
-and multiplying it by the 19 items on the survey gives us the total,
-true population mean (\(3.5 \times 19 = 66.5\)). In words, this is the
-assumed, total score on the Likert scale for the population. Now what
-about the standard deviation? CLT would predict that the standard
-deviation (\(\sigma\)) is 1 for normal distributions. But, we need to be
-more careful with our assumptions. While it's true that our theoretical
+So we established that the midpoint of the 7-point scale (which is 4) is
+the theoretical population mean for each item. Taking the midpoint and
+multiplying it by the 18 items on the survey gives us the total, true
+population mean (\(4 \times 18 = 72\)). In words, this is the assumed,
+total score on the Likert scale for the population. Now what about the
+standard deviation? CLT would predict that the standard deviation
+(\(\sigma\)) is 1 for normal distributions. But, we need to be more
+careful with our assumptions. While it's true that our theoretical
 student population is more likely to pick towards the midpoint of our
 scale, assuming that our standard deviation is 1 means that almost 100\%
-of students score between 63.5 and 69.5 points in total, which is too
-small of a margin for us to likely see for something as complex as
-linguistic indifference. On the other hand, it is much more probable if
+of students score between 71 and 73 points in total, which is too small
+of a margin for us to likely see for something as complex as linguistic
+indifference. On the other hand, it is much more probable if
 \(\sigma = 10\), since the student population is diverse with various
 opinions. This also equates to our ``normal'' spread of students scoring
-between 36.5 and 96.5 total points, which is a much bigger range that
-we'd expect to see.
+between 62 and 82 total points, which is a much bigger range that we'd
+expect to see.
 
-We successfully concluded that the true, population mean is 66.5 points
-(\(\mu = 66.5\) and the standard deviation is 10 points
+We successfully concluded that the true, population mean is 72 points
+(\(\mu = 72\)) and the standard deviation is 10 points
 (\(\sigma = 10\)). Let's start comparing. Note that, for this
 demonstration, I am going to create \emph{simulated} pilot data based on
 reasonable expectations of what our sample data might look like in the
@@ -1237,26 +1585,23 @@ parameters that we talked about earlier:
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{mu\_pop }\OtherTok{\textless{}{-}} \FloatTok{66.5} \CommentTok{\# The population mean (mu = 66.5)}
+\NormalTok{mu\_pop }\OtherTok{\textless{}{-}} \DecValTok{72} \CommentTok{\# The population mean (mu = 72)}
 \NormalTok{sd\_pop }\OtherTok{\textless{}{-}} \DecValTok{10} \CommentTok{\# The population standard deviation (sigma = 10)}
 \end{Highlighting}
 \end{Shaded}
 
 For the next step, I'll be simulating pilot data using the
 \texttt{set.seed()} function. Any integer that you put in it will
-generate a set of data corresponding to that integer. For example, if
-the data for seed 165 generated the vector {[}1,2,3{]}, it will always
-generate that same vector for anyone using that seed. This is to ensure
-that if other people wanted to reproduce your code, they will have the
-same data set. Note that the data generated by each seed is
-pseudo-random, so R experts that create how-to guides don't pick a
-particular seed for any specific reason. It's merely for demonstration
-purposes. We'll use seed 42 for this example.
+generate a set of pseudo-random data corresponding to that integer. For
+example, if the data for seed 165 generated the vector {[}1,2,3{]}, it
+will always generate that same vector for anyone using that seed. This
+is to ensure that if other people wanted to reproduce your code, they
+will have the same data set. We'll use seed 42 for this example.
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
-\NormalTok{pilot\_scores }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{15}\NormalTok{, }\AttributeTok{mean =} \DecValTok{74}\NormalTok{, }\AttributeTok{sd =} \DecValTok{8}\NormalTok{)}
+\NormalTok{pilot\_scores }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{14}\NormalTok{, }\AttributeTok{mean =} \DecValTok{74}\NormalTok{, }\AttributeTok{sd =} \DecValTok{8}\NormalTok{)}
 \CommentTok{\# Replace this with your vector of 15 total scores}
 \CommentTok{\# Example: pilot\_scores \textless{}{-} c(72, 68, 80, ...)}
 \end{Highlighting}
@@ -1264,7 +1609,7 @@ purposes. We'll use seed 42 for this example.
 
 Here, the \texttt{rnorm()} function is used to generate a vector of
 random numbers that follow a normal distribution. The first number is
-the number of observations, which is 15 for the sample size in our case.
+the number of observations, which is 14 for the sample size in our case.
 The second number is the mean, which I expect is 74 in our sample but it
 can be very different in the real world. The third number is the
 standard deviation, which I'll assume is 8 for our sample. Once you have
@@ -1280,7 +1625,7 @@ subtitle.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\CommentTok{\# Compare the pilot mean to the theoretical 66.5}
+\CommentTok{\# Compare the pilot mean to the theoretical 72}
 \NormalTok{t\_result }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(pilot\_scores, }\AttributeTok{mu =}\NormalTok{ mu\_pop)}
 \NormalTok{d\_value }\OtherTok{\textless{}{-}}\NormalTok{ (}\FunctionTok{mean}\NormalTok{(pilot\_scores) }\SpecialCharTok{{-}}\NormalTok{ mu\_pop) }\SpecialCharTok{/}\NormalTok{ sd\_pop }\CommentTok{\# Cohen\textquotesingle{}s d}
 
@@ -1330,10 +1675,10 @@ Let's go over what functions I used here. \texttt{seq()} creates a
 regular vector of numbers based on a starting point, an ending point,
 and an interval. This serves as our x-axis for the plot. So, if I were
 to translate what I did in words, it's basically ``\emph{create 200
-evenly spaced numbers between 30 and 100}.
+evenly spaced numbers between 30 and 100}.''
 
 \texttt{dnorm()} calculates the \emph{height} of the normal distribution
-curve at any given point, which in our case is 66.5 for the population
+curve at any given point, which in our case is 72 for the population
 mean. Lastly, \texttt{data.frame()} is the function you need to make an
 R spreadsheet.
 
@@ -1345,9 +1690,11 @@ Now, we can finally visualize the plot:
 \FunctionTok{ggplot}\NormalTok{() }\SpecialCharTok{+}
   \CommentTok{\# Draw the population curve (dashed line)}
   \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{data =}\NormalTok{ pop\_df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x, }\AttributeTok{y =}\NormalTok{ y), }\AttributeTok{color =} \StringTok{"grey50"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_vline}\NormalTok{(}\AttributeTok{xintercept =} \DecValTok{72}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{color =} \StringTok{"red"}\NormalTok{) }\SpecialCharTok{+} \CommentTok{\# Dashed line through the population mean}
   
   \CommentTok{\# Draw the pilot sample curve (solid line)}
   \FunctionTok{geom\_density}\NormalTok{(}\AttributeTok{data =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pilot\_scores), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x), }\AttributeTok{color =} \StringTok{"\#E07A5F"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+
   
   \CommentTok{\# Add the mean point and confidence interval (CI) bar for our pilot sample (the horizontal bar in our image)}
   \FunctionTok{stat\_summary}\NormalTok{(}\AttributeTok{data =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pilot\_scores, }\AttributeTok{y =} \FloatTok{0.045}\NormalTok{), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x, }\AttributeTok{y =}\NormalTok{ y), }\AttributeTok{fun.data =}\NormalTok{ mean\_cl\_normal, }\AttributeTok{geom =} \StringTok{"errorbarh"}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#E07A5F"}\NormalTok{, }\AttributeTok{height =} \FloatTok{0.002}\NormalTok{) }\SpecialCharTok{+}
@@ -1377,67 +1724,946 @@ whole essay, so refer to this
 sheet} if you want to know how.
 
 Doing a quick analysis would show that our simulated sample distribution
-of linguistic indifference is different from the population distribution
-of linguistic indifference. Besides, the fact that the sample
-distribution (in orange) There are a few key features of the
-visualization that tell us why. First, let's look at the t-statistic,
-shown as ``t'' in the subtitle. The \textbf{t-statistic} is a measure of
-how many units of standard error the sample mean is from the population
-mean. In plain English, this tells us the ratio of the ``signal'' to the
-``noise'' in our data. It is often calculated in hypothesis testing to
-tell researchers how far their data is from the null hypothesis, with a
-greater t-statistic suggesting that there's a greater probability of
-rejecting the null hypothesis.
+of linguistic indifference is similar to the population distribution!
+There are a few key features of the visualization that tell us why.
+First, notice that the sample mean (the orange peak) is to the right of
+the population mean (the gray peak). Because the majority of the
+sample's total scores is concentrated above 72, this suggests that our
+simulated group of 14 students generally leans toward linguistic
+indifference. Second, there are no outliers on the low end (in the 40s
+or 50s), meaning none of the participants are ``linguistic
+enthusiasts.'' In fact, only 2 people (represented by the orange dots at
+the top) scored less than 72, hinting further that our sample is
+linguistically indifferent.
 
-\part{Item Reduction}
+The statistics in our subtitle tell a more complete story. Let's look at
+the t-statistic, shown as ``t'' in the subtitle. The
+\textbf{t-statistic} is a measure of how many units of standard error
+the sample mean is from the population mean. In plain English, this
+tells us the ratio of the ``signal'' to the ``noise'' in our data. It is
+often calculated in hypothesis testing to tell researchers how far their
+data is from the null hypothesis, with a greater t-statistic suggesting
+that there's a greater probability of rejecting the null hypothesis. In
+the social sciences, a t-statistic with an absolute value greater than
+1.96 is considered ``sufficiently high'' for statistical significance.
+In our case, the t-statistic is 2.78, which means that the ``signal''
+(the difference between the sample and population means) is more than
+twice as strong as the ``noise'' or random variation in our data.
 
-Normally, after a scale is administered to a random sample and
-participant responses are collected, researchers analyze the data to
-ensure that there are no redundant items in the scale while maintaining
-its internal consistency and validity.
+Our p-value (\(p = 0.0157 < 0.05\)) confirms statistical significance.
+So, we can say with \emph{mild} confidence that our pilot sample is
+linguistically indifferent. I say ``mild confidence'' because our
+degrees of freedom (\(n-1\)) are still very small, and recall that a
+lower \(df\) means bigger tails in our distribution. In other words, the
+margin for error is a lot bigger than if we had 1,000 students.
 
-Recall that \textbf{internal consistency} is defined as the degree to
-which the set of items in the scale co-vary, relative to their sum
-score. In other words, we're asking ourselves: do all items in the scale
-yield similar, consistent answers? More information about internal
-consistency here.
+So far, we evaluated with the t-test whether the difference is ``real.''
+Cohen's \(d\) tells us how big and meaningful the difference is in the
+real world. In our sample, Cohen's \(d\) is 0.62, which is considered a
+``medium'' effect size (0.5 = medium, and 0.8 = large). In words,
+linguistic indifference plays a moderate, but noticeable role in
+influencing the responses from our sample. This is still good news! If
+Cohen's \(d\) was 0.2 instead, which is small, we wouldn't be sure
+whether our sample scored higher than the population due to linguistic
+indifference or some other force. This would be more troubling.
 
-Also recall that \textbf{validity} is the degree of relevance that the
-items in a scale have to your topic or construct of interest. For
-example, if you want to create and validate a scale that measures
-depression, you wouldn't want to include items that ask about envy. The
-term ``validity'' on its own is extremely vague since there's many
-different types (e.g., predictive validity, concurrent validity,
-convergent validity, etc.), but it's often necessary to measure for all
-of them so that your scale is as robust as possible. More information
-about validity here.
+Nevertheless, as with all things in statistics, we can never say with
+100\% certainty that our pilot sample is linguistically indifferent.
+There are still many issues with \emph{how} we obtained our sample that
+can make our results biased. Perhaps we accidentally cherry-picked the
+linguistically indifferent. There is also the possibility of sampling
+bias like I mentioned earlier. So, how confident can we be with our
+assertions, both from this analysis and the next?
 
-Identifying and subsequently modifying or deleting items that aren't or
-the least related to your study topic is usually the first step in
-making sure that your scale is valid and internally consistent. It is
-almost impossible for researchers to design the ``perfect'' scale on the
-first try. In many cases, then, they will develop a lot of questions
-that are perceived to be relevant and functional then administer them to
-a representative sample to determine if there are any necessary changes.
-This process is often referred to as \textbf{item reduction analysis}.
+\subsubsection{\texorpdfstring{Working with the \texttt{pwr} package
+(again)}{Working with the pwr package (again)}}\label{working-with-the-pwr-package-again}
 
-To understand the theoretical basis of this, let's turn our attention in
-the next section to two theories: Classical Test Theory (CTT) and Item
-Response Theory (IRT).
+In our \emph{a priori} power analysis, we used a baseline effect size as
+a ``guesstimation'' of the pilot study's power given a sample size of
+15. Now that we have an actual effect size, we can run the
+\texttt{power.t.test()} function to see what our power is given our
+sample:
 
-\chapter{Classical Test Theory \& Item Response
-Theory}\label{classical-test-theory-item-response-theory}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{post\_hoc\_pwr }\OtherTok{\textless{}{-}} \FunctionTok{pwr.t.test}\NormalTok{(}\AttributeTok{n =} \DecValTok{14}\NormalTok{, }\AttributeTok{d =} \FloatTok{0.62}\NormalTok{, }\AttributeTok{sig.level =} \FloatTok{0.05}\NormalTok{, }\AttributeTok{type =} \StringTok{"one.sample"}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{)}\SpecialCharTok{$}\NormalTok{power}
+\end{Highlighting}
+\end{Shaded}
 
-\section{Classical Test Theory (CTT)}\label{classical-test-theory-ctt}
+We keep the significance level (\(\alpha\)) the same as before. We
+change a few parameters compared to the \emph{a priori} analysis,
+though. \texttt{type} tells R Studio the specific mathematical structure
+of our study. It defines exactly what groups are being compared to
+calculate power. We use \texttt{one.sample} because we are trying to
+compare a single group's mean to a theoretical value (in our case, the
+population mean of 72). \texttt{alternative} essentially asks whether we
+want to do a one-sided or two-sided t-test. Since linguistic scores can
+move in either direction, we'll use two-sided.
 
-\bookmarksetup{startatroot}
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Can you guess what \texttt{two.sample} is trying to compare?}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-tip-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, toprule=.15mm]
 
-\chapter*{References}\label{references}
-\addcontentsline{toc}{chapter}{References}
+If you were to use \texttt{two.sample} instead, you're basically telling
+R to compare the means of two \emph{independent} groups to see if they
+differ from each other. For example, if you wanted to compare linguistic
+indifference scores of pre-med students versus humanities students, then
+\texttt{two.sample} is the way to go.
 
-\markboth{References}{References}
+Obviously, this is not what we're trying to compare. If we mistakenly
+put \texttt{two.sample} in the function, R would assume we had two
+groups of 7 students each, which would make our power look much lower
+than it actually is. Can you guess why the power would be lower? Think
+about it.
 
-\phantomsection\label{refs}
+\end{tcolorbox}
+
+What do we get by running this?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(post\_hoc\_pwr)}
+\CommentTok{\#\textgreater{} [1] 0.574}
+\end{Highlighting}
+\end{Shaded}
+
+Based on the characteristics of our sample and their responses, we get a
+power of 0.574. In plain English, the probability that we commit a Type
+II error is \(1 - 0.574 = 0.426\), or 42.6\%. Compared to our \emph{a
+priori} analysis and the 80\% threshold I mentioned before, we are still
+under-powered. This goes back to the idea of stating our assertions with
+\emph{mild} confidence. In our distribution analysis, the medium effect
+size we found wasn't necessarily fake; our t-statistic and p-value ruled
+out the possibility of a type I error. However, it's important to
+understand that, in low-powered studies, the only way to get a p-value
+below 0.05 is if the sample happens to show an unusually large effect.
+If the ``true'' indifference in the population is actually small
+(\(d = 0.30\)), our study of 14 people likely would have found nothing.
+But, because we \emph{did} find something, it's possible that our sample
+of 14 friends is slightly more indifferent than the average student. Put
+it simply, low power means that the magnitude of our effect size
+(\(d = 0.62\)) could have been exaggerated. This is called a
+\textbf{Type M Error} (m for magnitude).
+
+We dodged a bullet by finding a statistically significant effect in our
+distribution analysis, but whose to say that our next analysis would
+lead to ``no significance,'' even if the population is actually
+indifferent? It only takes a coin toss for us to be wrong.
+
+\section{Conclusion}\label{conclusion-1}
+
+Let's review the three factors in a study that affect the power of
+hypothesis testing again:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The test itself and the statistical significance you assign it
+  (\(\alpha = 0.05, 0.10, etc.\))
+\item
+  The magnitude of the effect of interest, aka the strength of the
+  relationship between the exposure/treatment and the dependent
+  variables
+\item
+  \hl{The size and variability of the sample used to measure that
+  effect}
+\end{enumerate}
+
+To see why the last, highlighted factor is so important, try running the
+\emph{post-hoc} power analysis on your own, but with increasingly larger
+sample sizes. You'll soon find out that, by including just 9 more people
+in the pilot test (\(n = 23\)), we would have reached a power that
+reaches the 80\% gold standard threshold. With just 9 more people, it
+would have made a world of difference on how confidently we can
+interpret our results.
+
+Obviously, it is not that simple to ask 9 more friends to participate.
+Even more, we probably would've come across people that either increase
+or decrease the observed effect size drastically. That is, unless we
+look for people with very specific personalities to make sure that our
+Cohen's \(d\) stays at 0.62 as the sample size increases, which is
+literally impossible. This shows us why Cohen's \(d\) can be so unstable
+unless we have high power or if linguistic indifference is just THAT
+obvious, which would show up as a very high Cohen's \(d\).
+
+So, while a study being under-powered takes away some credibility, don't
+sweat it too much. With our resources and a study on a topic as complex
+as ours, it's normal (and expected) for it to be this way. Next, let's
+move on to the real stuff: item-to-item correlations.
+
+\chapter{Correlations}\label{sec-item-to-item}
+
+\begin{center}
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{images/scientist.jpeg}
+\end{center}
+
+\textbf{Item-to-item correlations} (also called \textbf{inter-item
+correlations}) measure the strength and direction of the relationship
+between individual items within a scale. Finding inter-item correlations
+has several advantages. First, it assesses \textbf{internal
+consistency}, or whether different items aimed at the same construct
+produce similar results. In other words, we're asking ourselves: do all
+items in the scale yield similar, consistent answers? Second, it
+identifies any ``bad'' items that should be deleted. So far, we asked
+participants during the think-aloud debrief whether they had any
+particular issues with our survey. This, alone, isn't reliable since
+they may have forgotten perceived problems as they were taking it. Also,
+they could have forgone expressing any issues, even though we explicitly
+told them not to. Finding correlations within their responses can
+actually do a decent job of telling us, which I deconstruct here.
+
+Inter-item correlations serve as the foundation for determining if our
+survey instrument is actually measuring linguistic indifference or just
+a random collection of unrelated attitudes. But, remember that whether
+the results we get from this is actually trustworthy depends entirely on
+the power of the pilot study itself (see
+Chapter~\ref{sec-statistical-power} if you haven't yet). Therefore,
+always take the interpretations you get from this with a grain of salt.
+Inter-item correlations should only be used to give us hints on
+potentially flawed items, not as a definitive guide.
+
+\section{\texorpdfstring{A Helpful Recap: Pearson's
+\(r\)}{A Helpful Recap: Pearson's r}}\label{a-helpful-recap-pearsons-r}
+
+\textbf{\emph{Feel free to skip this part if you already went over this
+in class.}}
+
+\hfill\break
+
+All correlations in an inter-item correlation analysis is based on
+Pearson's \(r\). \textbf{Pearson's \(r\)} for \textbf{true populations},
+in math terms, is the covariance of two random variables divided by the
+product of their standard deviations:
+
+\[
+\rho_{X,Y} = \frac{Cov(X,Y)}{\sigma_{X}\sigma_{Y}}
+\]
+
+If you don't remember what covariance is, it's simply the joint variance
+between two random variables. In math, this is expressed as the expected
+value (mean) of the product of their deviations from their individual
+expected values:
+
+\[
+Cov(X,Y) = E[(X-E[X])(Y-E[Y])]
+\]
+
+It's much easier to understand this if we put it another way using the
+linearity of expectations. Recall that expected values are linear
+operators (like summation operators \(\sum\)), so we can take advantage
+of this property to derive covariance differently:
+
+\[
+Cov(X,Y) = E[XY] - E[X]E[Y]
+\]
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{The proof for covariance}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-tip-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, toprule=.15mm]
+
+\[
+\begin{aligned}
+Cov(X,Y) &= E[(X - E[X]) (Y - E[Y])] \\
+&= E[XY - XE[Y] - E[X]Y + E[X]E[Y]] \\
+&= E[XY] - E[X]E[Y] - E[X]E[Y] + E[X]E[Y] \\
+&= E[XY] - E[X]E[Y]
+\end{aligned}
+\]
+
+\end{tcolorbox}
+
+Also, recall that standard deviation (\(\sigma\)) is the measure of
+variation about the mean, which is represented as:
+
+\[
+\sigma = \sqrt{E[X^2] - (E[X])^2}
+\] In math terms, the standard deviation is the square root of the
+difference between the mean of the squares and the square of the mean.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{The proof for standard deviation}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-tip-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, toprule=.15mm]
+
+\[
+\begin{aligned}
+Var(X) &= E[(X-\mu)^2] \\
+&= E[X^2 - 2X\mu + \mu^2] \\
+&= E[X^2] - E[2X\mu] + E[\mu^2] \\
+&= E[X^2] - 2E[X\mu] + \mu^2 \\
+&= E[X^2] - 2(E[X])^2 + (E[X])^2 \\
+&= E[X^2] - (E[X])^2 \\
+&= \sqrt{E[X^2] - (E[X])^2} = \sigma
+\end{aligned}
+\]
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Doesn't make sense?}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-note-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-note-color!10!white, toprule=.15mm]
+
+Imagine a potluck where three people bring square-shaped trays of
+brownies of different side lengths. Imagine you take all the brownies,
+crumble them up, and spread them back out into three identical square
+trays. The mean is the side length of \emph{one} ``average brownie''
+that you just made. The area of that single ``average brownie'' is
+\textbf{the square of the mean}: we care about this because, in our
+potluck example, it represents what the area would be if every single
+person had brought the exact same average-sized brownie.
+
+Now, imagine a different scenario. Before anyone eats anything, we
+measure the side length of every individual brownie and calculate the
+area of each one. We add up all of these individual areas and find the
+average area per person, or the \textbf{the mean of the squares}.
+
+Even though they sound the same, the important distinction between the
+two is that the mean of the squares will \textbf{\emph{always}} be
+greater than the square of the mean. This is because the mean of the
+squares gives more ``weight'' to the big brownies. If one person brings
+a massive 10-inch brownie and another brings a tiny 2-inch brownie, the
+mean of the squares feels the impact of that massive area much more than
+the square of the mean does.
+
+Let's try a numerical example to show that this is true: person A brings
+a 2-inch brownie, person B brings a 4-inch brownie, and person C brings
+a 6-inch brownie. Let's define a discrete random variable \(X\) as the
+side length of a randomly selected brownie:
+
+\[
+X = \{a, b, c\} = \{2, 4, 6\}
+\] Since we're randomly picking from 3 people, the probability of
+picking a specific size can be written as:
+
+\[
+P(X=x_i) = \frac{1}{3} \text{ for } i=1,2,3
+\] The square of the mean, then, is just the expected value squared:
+
+\[
+(E[X])^2 = (2 \cdot \frac{1}{3} + 4 \cdot \frac{1}{3} + 6 \cdot \frac{1}{3})^2 = 4^2 = 16
+\]
+
+The mean of the squares is the probability multiplied by the brownie
+side lengths squared:
+
+\[
+E[X^2] = (2)^2 \cdot \frac{1}{3} + (4)^2 \cdot \frac{1}{3} + (6)^2 \cdot \frac{1}{3} = 18.67 > 16 = (E[X]^2)
+\] Variance (\(Var(X) = E[X^2] - (E[X])^2\)) tells us that if every
+brownie at the potluck is exactly the same size, the two numbers will be
+identical and the variability will be zero. The bigger the gap between
+these two numbers, the more ``un-standard'' our brownie potluck is.
+
+\emph{So why use standard deviation instead of variance?} Remember the
+units. In our 3-person potluck, both \(E[X^2]\) and \((E[X])^2\) are in
+inches squared, so the difference is telling us the variation of the
+area of the brownies, NOT the side lengths. If we were interested in the
+variation of the side lengths, taking the square root of the variance
+(hence standard deviation!) undoes the squared unit!
+
+\end{tcolorbox}
+
+Combining all of these elements, we can deconstruct the formula for
+\(\rho\), the correlation coefficient, so that it looks like this:
+
+\[
+\rho_{X,Y} = \frac{E[XY] - E[X]E[Y]}{\sqrt{E[X^2] - (E[X])^2} \sqrt{E[Y^2] - (E[Y]^2)}}
+\] Intuitively, the \(E[XY]\) term tells us how well the two random
+variables pair together. If they pair well (e.g., big candies and high
+sugar content), then this term will be huge. On the other hand, the
+\(E[X]E[Y]\) term is the product if the random variables had nothing to
+do with each other (i.e., they're independent). Candies and sugar aren't
+independent at all, so this term would be small to zero in that case.
+
+The denominator just serves as a standardizer: if we switched our units
+from inches to millimeters, for example, the correlation coefficient
+would explode! And, of course, variation of our sample matters, too.
+There is massive variation in candy sizes around the world, but say the
+sugar content is exactly the same for all of them (one of the standard
+deviations is zero). Our correlation coefficient is undefined because if
+sugar content never changes, you can't say ``as candy size increases,
+sugar increases.'' Sugar never increases!
+
+The notation of Pearson's \(r\) for \textbf{samples} is slightly
+different, but important to discuss. For a sample size \(n\) with
+individual sample points \(x_i\) and \(y_i\), the formula is as follows:
+
+\[
+r_{xy} = \frac{\sum^n_{i=1} (x_i - \overline{x})(y_i - \overline{y})}{\sqrt{\sum^n_{i=1}(x_i-\overline{x})^2}\sqrt{\sum^n_{i=1}(y_i-\overline{y})^2}}
+\]
+
+where \(\overline{x}\) and \(\overline{y}\) are the sample means. Recall
+that the sample mean is just the individual sample points divided by the
+sample size. Also, recall that the summation operator is linear like
+expected values. Since sample size \(n\) is a constant, we can actually
+re-arrange the standard formula to make it look like this:
+
+\[
+r_{xy} = \frac{n\sum x_iy_i - \sum x_i \sum y_i}{\sqrt{n\sum x^2_i - (\sum x_i)^2}\sqrt{n\sum y^2_i - (\sum y_i)^2}}
+\] Notice how it's almost identical to the population formula. But,
+intuitively, this tells us two things. The first thing is that, for a
+population, we would have had to find the average (\(E[X]\) and
+\(E[Y]\)), then subtract these averages from every individual's data to
+find the correlation. For samples, we can just find the running totals
+\(\sum x_i\) and \(\sum y_i\) to get the correlation, which is fast and
+easy.
+
+But, there's a caveat to this, which brings up my second point.
+Depending on the numbers involved, our calculations can sometimes be
+numerically unstable. For our study, though, we actually don't have to
+worry about this, so I won't talk about it here. I only talk about the
+sample formula to tell you how sample size and our participant's data
+fits into the calculations when we find correlations.
+
+\section{\texorpdfstring{Cronbach's
+\(\alpha\)}{Cronbach's \textbackslash alpha}}\label{cronbachs-alpha}
+
+\textbf{Cronbach's alpha}, also known as \textbf{coefficient alpha}, is
+a reliability coefficient and a measure of internal consistency of tests
+and measures. \textbf{Reliability} is the overall consistency of a
+measure, and is analogous to precision. A measure is said to have a high
+reliability if it produces similar results under consistent conditions.
+A core tenet of research is that the results have to be
+\textbf{reproducible}: someone investigating our research should be able
+to copy our methods and get consistent results. Otherwise, low
+reliability raises major red flags as to whether our methods measured
+what they were supposed to measure.
+
+\begin{center}
+\includegraphics[width=0.75\linewidth,height=\textheight,keepaspectratio]{images/reliability.png}
+\end{center}
+
+Reliability is mathematically defined as one minus the error score
+variance divded by the observed score variance. In simpler terms, it is
+the ratio of ``true'' information to ``observed'' information:
+
+\[
+\rho_{XX'} = (1-\frac{\sigma^2_E}{\sigma^2_X})
+\] Where \(\sigma^2_E\) is the error variance (the ``noise'') and
+\(\sigma^2_X\) is the total spread of scores we actually see.
+Intuitively, reliability is just 1 minus the percentage of the test that
+is just random noise and errors. The less noise, the smaller
+\(\sigma^2_E\) becomes, the more reliable the test. But, we can never
+know what \(\sigma^2_E\) is in the real world because we'll never know
+exactly what the ``true'' information is. Cronbach's alpha gives an
+estimation using the individual items in our scale:
+
+\[
+\alpha = \frac{k}{k-1}(1-\frac{\sum^k_{i=1}\sigma^2_{y_i}}{\sigma^2_X})
+\] Where \(k\) is the number of items on our scale and
+\(\sum \sigma^2_{y_i}\) is the sum of the variances of each individual
+item. The logic of this math is that, when you add up several items to
+get a total score, the total variance (\(\sigma^2_X\)) is actually made
+of two things: the individual variances and covariances. If the items
+are measuring the same thing (the true score), they should ``move
+together'' (high covariance). Otherwise, if they don't move together,
+they are just noise (error). \(\sum \sigma^2_{y_i}\) acts as the
+estimate for error. The covariances act as the estimate for the true
+score.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, leftrule=.75mm, opacitybacktitle=0.6, toptitle=1mm, rightrule=.15mm, titlerule=0mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{The mathematical proof}, opacityback=0, coltitle=black, breakable, colback=white, colframe=quarto-callout-tip-color-frame, left=2mm, bottomtitle=1mm, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, toprule=.15mm]
+
+Recall that for any random variable \(X\), the variance is defined as
+the expected square deviation from its mean (\(\mu\)):
+
+\[
+\sigma^2_X = E[(X-\mu_X)^2]
+\] In a test, the total score \(X\) is the sum of individual items
+\(y_1, y_2, \cdots, y_k\):
+
+\[
+X = \sum^k_{i=1} y_i
+\] If we substituted \(X\) into the variance formula, we get this:
+
+\[
+\sigma^2_X = E[(\sum^k_{i=1} y_i - E[\sum^k_{i=1} y_i])^2]
+\] Remember that the expectation of a sum is the sum of expectations
+(review this if you need to). So we can group each item with its own
+mean:
+
+\[
+\sigma^2_X = E[(\sum^k_{i=1} (y_i - \mu_i))^2]
+\]
+
+When you square a sum (e.g., \((a+b+c)^2\)), you get the squares of each
+term PLUS the products of every possible pair, which looks like this:
+
+\[
+(\sum^k_{i=1} z_i)^2 = \sum^k_{i=1} z_i^2 + \sum_{i \neq j} z_iz_j
+\]
+
+Applying this same logic to our variance formula:
+
+\[
+\sigma^2_X = E[\sum^k_{i=1} (y_i - \mu_i)^2 + \sum_{i \neq j} (y_i - \mu_i)(y_j-\mu_j)]
+\] Expectations are linear operators so move \(E\) inside the sums:
+
+\[
+\sigma^2_X = \sum^k_{i=1} E[(y_i-\mu_i)^2] + \sum_{i \neq j}E[(y_i-\mu_i)(y_j-\mu_j)]
+\]
+
+Notice how \(E[(y_i-\mu_i)^2]\) is just the variance and
+\(E[(y_i-\mu_i)(y_j-\mu_j)]\) is the covariance between item \(i\) and
+item \(j\). Therefore, the variance equation is:
+
+\[
+\sigma^2_X = \sum^k_{i=1} \sigma^2_{y_i} + \sum_{i \neq j} \sigma_{y_iy_j}
+\]
+
+\end{tcolorbox}
+
+Notice how Cronbach's alpha is really just a fancy tug-of-war. If the
+items on our scale don't relate to each other well, the
+\(\sum \sigma^2_{y_i}\) term becomes larger, and Cronbach's alpha
+becomes smaller. On the other hand, as the correlation between items
+increases, the \(\sigma^2_X\) term and Cronbach's alpha both increase.
+If you haven't guessed already, finding Cronbach's alpha for our pilot
+test makes up the entire item-total correlation analysis, so it's very
+simple.
+
+But, there are a few downsides to this approach. One is that Cronbach's
+alpha only shows the reliability of the entire set of items: if we get a
+low Cronbach's alpha (say, 0.4), then we won't know which items
+specifically are causing the problem. Also, Cronbach's alpha can be
+somewhat of a poor indicator of reliability if we have a lot of items.
+Cronbach's alpha will almost always increase the more items we have
+(from the \(\frac{k}{k-1}\) term), unless there are really ``bad'' items
+that don't correlate at all with the rest of the scale. This is why we
+analyze inter-item correlations to find the missing pieces of the
+puzzle.
+
+Cronbach's alpha is always between 0 and 1, but it's helpful to know
+what value of Cronbach's alpha is considered ``good'' for our study. It
+differs by the type and characteristics of the study, but for our pilot
+test, a range between 0.4 and 0.6 will be considered optimal. Anything
+above 0.90 is questionable because that indicates multicollinearity (too
+similar items). Conversely, anything less than 0.3 indicates low
+reliability, which is unacceptable. But, since our pilot test has so few
+participants,
+
+\begin{longtable}[]{@{}ll@{}}
+\caption{Cronbach's \(\alpha\) Ranges}\tabularnewline
+\toprule\noalign{}
+\(\alpha\) Range & Interpretation \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\(\alpha\) Range & Interpretation \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\geq 0.9\) & Questionable: potential multicollinearity \\
+0.4 -- 0.6 & \textbf{Optimal} \\
+\(\leq 0.3\) & Poor reliability: unacceptable \\
+\end{longtable}
+
+\section{Let's Go Straight Into
+Coding!}\label{lets-go-straight-into-coding}
+
+We covered a lot of theoretical background in statistical power, but
+correlations are relatively simple to understand. Let's just hop
+straight into R Studio.
+
+In our power analysis, we used simulated data. Now that we have actual
+data to work with, let's use that instead. But, we're going to use
+different packages this time. Let's load them using \texttt{pacman}
+again:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the package libraries}
+\ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{require}\NormalTok{(}\StringTok{"pacman"}\NormalTok{)) }\FunctionTok{install.packages}\NormalTok{(}\StringTok{"pacman"}\NormalTok{)}
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(tidyverse, psych, corrplot, janitor)}
+
+\CommentTok{\# Load in data}
+\NormalTok{raw\_data }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"data/ling{-}data.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Let's walk through what each package does real quick. First,
+\texttt{tidyverse} is a collection of other packages, including
+\texttt{dplyr} and \texttt{ggplot2} that we used in our power analysis.
+It is \emph{the} most popular package in R because it offers an easier
+coding syntax than base-R. So, you'll use it pretty much all the time.
+Next, \texttt{psych} is a package used specifically for psychometric
+studies like ours. Since we have reverse-coded items, the package offers
+convenient tools to flip them and find the survey's internal
+consistency. Lastly, \texttt{janitor} is a package that provides some
+simple functions to clean data much more efficiently than base-R. This
+will also be used somewhat frequently in the data cleaning process.
+
+Focusing back on the code, check your environment pane for
+\texttt{raw\_data}. Notice how the dataset has a few glaring issues.
+We'll get more into cleaning the data later, but let's isolate our focus
+to two problems: the first row just repeats the questions back to us and
+the second row is the import id. We don't want either of these so let's
+get rid of them:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Remove the first 2 rows and standardize the column headers}
+\NormalTok{clean\_data }\OtherTok{\textless{}{-}}\NormalTok{ raw\_data[}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{), ] }\SpecialCharTok{\%\textgreater{}\%} \CommentTok{\# \textquotesingle{}\%\textgreater{}\%\textquotesingle{} is a pipe}
+  \FunctionTok{clean\_names}\NormalTok{() }\CommentTok{\# standardize the headers}
+\end{Highlighting}
+\end{Shaded}
+
+We use a simple function to achieve this, with an added bonus. The
+\texttt{df{[}rows,\ columns{]}} function (df = dataframe) is used to
+subset data. When we put a minus sign before the row numbers, it tells R
+to drop those specific rows. Since we're not dropping any columns, the
+``columns'' field is left blank with a space. The
+\texttt{\%\textgreater{}\%} at the end is known as a \textbf{pipe},
+which comes from the \texttt{tidyverse} package. This allows us to
+perform multiple operations on an object in a sequence, similar to a
+conveyor belt. Keep in mind that pipes run the code from top-to-bottom,
+so functions can't be put in randomly. Lastly, the
+\texttt{clean\_names()} function, from the \texttt{janitor} package,
+converts all column headers to lowercase, replaces spaces with
+underscores, removes special characters, and renames duplicates. This
+matters for our dataset because Qualtrics tends to capitalize some
+column headers and not for others. This function eliminates the need for
+us to go back to the dataset to find how a specific column of interest
+was formatted, since R is case-sensitive. If you check
+\texttt{clean\_data}, the first two rows from before should be gone and
+the column headers should look standardized!
+
+Next, notice how the responses for our items appear as ``Strongly
+Disagree,'' ``Disagree'', etc. Let's codify these to numbers for our
+correlations analysis. Don't worry about the reverse-coded items; the
+\texttt{psych} package will take care of that for us.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Define the 7{-}point Likert mapping}
+\NormalTok{likert\_scale }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \StringTok{"Strongly Disagree"} \OtherTok{=} \DecValTok{1}\NormalTok{,}
+  \StringTok{"Disagree"} \OtherTok{=} \DecValTok{2}\NormalTok{,}
+  \StringTok{"Somewhat Disagree"} \OtherTok{=} \DecValTok{3}\NormalTok{,}
+  \StringTok{"Neither Agree nor Disagree"} \OtherTok{=} \DecValTok{4}\NormalTok{,}
+  \StringTok{"Somewhat Agree"} \OtherTok{=} \DecValTok{5}\NormalTok{,}
+  \StringTok{"Agree"} \OtherTok{=} \DecValTok{6}\NormalTok{,}
+  \StringTok{"Strongly Agree"} \OtherTok{=} \DecValTok{7}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Now we have to isolate our ``clean'' dataset to only include the 18
+items. We can make a new dataframe that ignores all other columns:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Select the 18 items only (QID5, QID8, and QID10 series)}
+\NormalTok{items\_only }\OtherTok{\textless{}{-}}\NormalTok{ clean\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\FunctionTok{starts\_with}\NormalTok{(}\StringTok{"qid5\_"}\NormalTok{), }\FunctionTok{starts\_with}\NormalTok{(}\StringTok{"qid8\_"}\NormalTok{), }\FunctionTok{starts\_with}\NormalTok{(}\StringTok{"qid10\_"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# Apply our likert scale numbers from before to this new dataset}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{everything}\NormalTok{(), }\SpecialCharTok{\textasciitilde{}}\FunctionTok{as.numeric}\NormalTok{(likert\_scale[.x]))) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# Rename the QID series because it\textquotesingle{}s too confusing}
+  \FunctionTok{rename\_with}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"item\_"}\NormalTok{, }\FunctionTok{seq\_along}\NormalTok{(.)), }\FunctionTok{everything}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# Drop observations with at least 1 NA value (fix this later)}
+  \FunctionTok{drop\_na}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+Here, we used just two simple functions from the \texttt{tidyverse}
+package to achieve this. The \texttt{select()} function filters a large
+dataset to only the columns we care about. Notice that in
+\texttt{clean\_data}, our 18 items either start with ``qid5\_'',
+``qid8\_'', or ``qid10\_'' with a corresponding number. So,
+\texttt{starts\_with()} should be pretty straightforward. The
+\texttt{mutate()} function changes, or mutates, every single column
+(across everything) that we just selected.
+\texttt{\textasciitilde{}as.numeric(likert\_scale{[}.x{]})} is a bit
+complex, but let's break it down. \texttt{.x} is another way of saying
+``the current cell R is looking at.'' \texttt{likert\_scale{[}.x{]}}
+looks up the student's answer (e.g., ``Strongly Agree'') in the
+\texttt{likert\_scale} list we created earlier. It finds that ``Strongly
+Agree'' matches with 7. \texttt{as.numeric()} changes the resulting 7 to
+a numeric integer for us to calculate things since R originally sees all
+CSV data as characters, or text.
+
+Next, let's perform calculations for item-total correlations. The
+\texttt{psych} package makes this incredibly easy. We'll interpret our
+results later. Let's just make sure we have something to analyze first:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Cronbach\textquotesingle{}s Alpha Calculation}
+\NormalTok{reliability }\OtherTok{\textless{}{-}}\NormalTok{ psych}\SpecialCharTok{::}\FunctionTok{alpha}\NormalTok{(items\_only, }\AttributeTok{check.keys =} \ConstantTok{TRUE}\NormalTok{) }\CommentTok{\# \textquotesingle{}check.keys = TRUE\textquotesingle{} flips reverse{-}coded items}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\end{Highlighting}
+\end{Shaded}
+
+The function \texttt{alpha()} is straightforward: it measures the
+Cronbach's \(alpha\). \texttt{check.keys\ =\ TRUE} calculates the
+correlation between every item and the total score of the scale. If an
+item has a correlation that is opposite of the rest, the function
+detects it as a likely reverse-coded item and flips it. This system
+works well in the vast majority of cases, but isn't perfect. We'll check
+if the function flipped all reverse-coded items properly later.
+
+It's helpful to read the message at the bottom. ``smc'' stands for
+Squared Multiple Correlation, and is an estimate of how much 1 item can
+be predicted by all the other items in our scale. In a perfect world, a
+squared correlation should always be between 0 and 1. But, given that
+our sample size is so small that there are more items than participants,
+the underlying matrix math is unstable. This results in ``impossible''
+negative numbers (\texttt{smcs\ \textless{}\ 0}). But, the
+\texttt{psych} package does us a favor by setting these impossible
+negative values to 0 so it can finish the calculation. Does that mean
+our Cronbach's alpha is, in itself, unreliable? Probably, and the
+function is likely going to return a slightly conservative Cronbach's
+alpha (lower than it truly is). But, like I said, it's still useful in
+that it gives us \emph{directional hints} for our report, so we won't
+ditch calculating it entirely.
+
+Let's see what the function calculated for us:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(reliability)}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{} Reliability analysis   }
+\CommentTok{\#\textgreater{} Call: psych::alpha(x = items\_only, check.keys = TRUE)}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}   raw\_alpha std.alpha G6(smc) average\_r S/N   ase mean   sd median\_r}
+\CommentTok{\#\textgreater{}       0.88      0.88    0.92      0.29 7.3 0.043  3.5 0.88     0.29}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}     95\% confidence boundaries }
+\CommentTok{\#\textgreater{}          lower alpha upper}
+\CommentTok{\#\textgreater{} Feldt     0.77  0.88  0.96}
+\CommentTok{\#\textgreater{} Duhachek  0.80  0.88  0.97}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}  Reliability if an item is dropped:}
+\CommentTok{\#\textgreater{}         raw\_alpha std.alpha G6(smc) average\_r S/N var.r med.r}
+\CommentTok{\#\textgreater{} item\_1       0.89      0.88    0.94      0.31 7.7 0.072  0.33}
+\CommentTok{\#\textgreater{} item\_2       0.87      0.87    0.93      0.28 6.5 0.076  0.28}
+\CommentTok{\#\textgreater{} item\_3       0.88      0.87    0.92      0.29 7.0 0.079  0.30}
+\CommentTok{\#\textgreater{} item\_4{-}      0.89      0.89    0.93      0.32 7.9 0.069  0.33}
+\CommentTok{\#\textgreater{} item\_5       0.88      0.87    0.94      0.29 6.8 0.083  0.29}
+\CommentTok{\#\textgreater{} item\_6       0.87      0.86    0.92      0.27 6.4 0.075  0.27}
+\CommentTok{\#\textgreater{} item\_7       0.88      0.88    0.93      0.30 7.1 0.079  0.32}
+\CommentTok{\#\textgreater{} item\_8       0.88      0.88    0.93      0.30 7.2 0.080  0.29}
+\CommentTok{\#\textgreater{} item\_9{-}      0.87      0.87    0.93      0.28 6.5 0.082  0.28}
+\CommentTok{\#\textgreater{} item\_10      0.87      0.87    0.92      0.28 6.5 0.078  0.27}
+\CommentTok{\#\textgreater{} item\_11      0.86      0.86    0.91      0.26 6.1 0.074  0.27}
+\CommentTok{\#\textgreater{} item\_12      0.88      0.87    0.92      0.29 6.8 0.080  0.28}
+\CommentTok{\#\textgreater{} item\_13      0.89      0.89    0.94      0.32 8.0 0.068  0.34}
+\CommentTok{\#\textgreater{} item\_14      0.86      0.86    0.93      0.26 6.0 0.073  0.27}
+\CommentTok{\#\textgreater{} item\_15      0.88      0.88    0.93      0.29 7.1 0.076  0.30}
+\CommentTok{\#\textgreater{} item\_16      0.88      0.88    0.94      0.30 7.3 0.076  0.32}
+\CommentTok{\#\textgreater{} item\_17      0.87      0.86    0.92      0.27 6.3 0.080  0.27}
+\CommentTok{\#\textgreater{} item\_18      0.88      0.87    0.95      0.29 6.9 0.079  0.28}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}  Item statistics }
+\CommentTok{\#\textgreater{}          n raw.r std.r r.cor r.drop mean   sd}
+\CommentTok{\#\textgreater{} item\_1  14  0.27  0.26  0.25  0.174  2.2 1.53}
+\CommentTok{\#\textgreater{} item\_2  14  0.73  0.73  0.73  0.677  3.6 1.55}
+\CommentTok{\#\textgreater{} item\_3  14  0.51  0.52  0.45  0.444  3.6 1.39}
+\CommentTok{\#\textgreater{} item\_4{-} 14  0.18  0.19  0.15  0.122  3.0 0.96}
+\CommentTok{\#\textgreater{} item\_5  14  0.60  0.60  0.57  0.516  3.7 1.94}
+\CommentTok{\#\textgreater{} item\_6  14  0.77  0.77  0.77  0.724  4.1 1.77}
+\CommentTok{\#\textgreater{} item\_7  14  0.46  0.47  0.45  0.375  2.8 1.63}
+\CommentTok{\#\textgreater{} item\_8  14  0.44  0.44  0.36  0.354  3.7 1.54}
+\CommentTok{\#\textgreater{} item\_9{-} 14  0.71  0.72  0.70  0.671  3.2 1.05}
+\CommentTok{\#\textgreater{} item\_10 14  0.74  0.73  0.72  0.691  3.6 1.39}
+\CommentTok{\#\textgreater{} item\_11 14  0.88  0.88  0.86  0.853  3.8 1.67}
+\CommentTok{\#\textgreater{} item\_12 14  0.61  0.60  0.58  0.535  2.8 1.67}
+\CommentTok{\#\textgreater{} item\_13 14  0.15  0.17  0.13  0.082  4.3 1.14}
+\CommentTok{\#\textgreater{} item\_14 14  0.91  0.92  0.93  0.894  4.2 1.72}
+\CommentTok{\#\textgreater{} item\_15 14  0.52  0.50  0.47  0.455  4.7 1.33}
+\CommentTok{\#\textgreater{} item\_16 14  0.42  0.41  0.38  0.326  2.6 1.74}
+\CommentTok{\#\textgreater{} item\_17 14  0.80  0.79  0.79  0.762  3.5 1.34}
+\CommentTok{\#\textgreater{} item\_18 14  0.59  0.58  0.58  0.515  3.9 1.66}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{} Non missing response frequency for each item}
+\CommentTok{\#\textgreater{}            1    2    3    4    5    6    7 miss}
+\CommentTok{\#\textgreater{} item\_1  0.36 0.43 0.07 0.00 0.07 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_2  0.14 0.14 0.14 0.14 0.43 0.00 0.00    0}
+\CommentTok{\#\textgreater{} item\_3  0.07 0.14 0.21 0.29 0.21 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_4  0.00 0.00 0.00 0.43 0.14 0.43 0.00    0}
+\CommentTok{\#\textgreater{} item\_5  0.14 0.21 0.14 0.07 0.14 0.29 0.00    0}
+\CommentTok{\#\textgreater{} item\_6  0.14 0.07 0.07 0.21 0.36 0.07 0.07    0}
+\CommentTok{\#\textgreater{} item\_7  0.29 0.14 0.36 0.00 0.14 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_8  0.07 0.14 0.29 0.14 0.21 0.14 0.00    0}
+\CommentTok{\#\textgreater{} item\_9  0.00 0.07 0.00 0.21 0.50 0.21 0.00    0}
+\CommentTok{\#\textgreater{} item\_10 0.07 0.14 0.21 0.29 0.21 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_11 0.00 0.36 0.14 0.07 0.21 0.21 0.00    0}
+\CommentTok{\#\textgreater{} item\_12 0.29 0.21 0.21 0.07 0.14 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_13 0.00 0.14 0.00 0.36 0.43 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_14 0.07 0.14 0.07 0.29 0.07 0.36 0.00    0}
+\CommentTok{\#\textgreater{} item\_15 0.00 0.07 0.07 0.29 0.29 0.21 0.07    0}
+\CommentTok{\#\textgreater{} item\_16 0.36 0.29 0.07 0.07 0.14 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_17 0.07 0.21 0.14 0.29 0.29 0.00 0.00    0}
+\CommentTok{\#\textgreater{} item\_18 0.07 0.14 0.21 0.21 0.21 0.07 0.07    0}
+\end{Highlighting}
+\end{Shaded}
+
+I know it's a lot, but if we focused on a couple things, this actually
+gives us an incredible amount of information.
+
+First, at the very top, \texttt{raw\_alpha} is the Cronbach's alpha for
+the entire set of items. Second, in the ``Item statistics'' section,
+\texttt{r.drop} tells us how well an item correlates with the total
+score (including the item itself). \texttt{raw.r}tells us the
+correlation between an item and the sum of the other 17 items, and is
+often called the ``corrected'' item-total correlation. This is useful
+for knowing whether the item on its own correaltes with the rest of the
+scale if we took it out entirely.
+
+Third, the ``Reliability if an item is dropped'' section tells us
+exactly that. Lastly, the ``Non missing response frequency for each
+item'' section shows us the frequency of responses for each item, which
+is helpful to find floor and ceiling effects. For our study, a
+\textbf{floor effect} is when too many people pick ``Strongly
+Disagree.'' A \textbf{ceiling effect} is the opposite: too many people
+pick ``Strongly Agree.'' In either case, this indicates our scale is not
+sensitive enough or lacks a sufficient range of options.
+
+Items marked with a \texttt{-} sign are what the function perceives to
+be reverse-coded items. In our study, items 4, 9, 12, and 14 are
+reverse-coded, so the function is short of finding two correctly. This
+means that we have to go back to the data cleaning process and make it
+\emph{explicitly clear} that these are reverse-coded. We can do this by
+just subtracting the scores by 8 (so 1 -\textgreater{} 7, 2
+-\textgreater{} 6, etc.):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{items\_only }\OtherTok{\textless{}{-}}\NormalTok{ clean\_data }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\FunctionTok{starts\_with}\NormalTok{(}\StringTok{"qid5\_"}\NormalTok{), }\FunctionTok{starts\_with}\NormalTok{(}\StringTok{"qid8\_"}\NormalTok{), }\FunctionTok{starts\_with}\NormalTok{(}\StringTok{"qid10\_"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{everything}\NormalTok{(), }\SpecialCharTok{\textasciitilde{}}\FunctionTok{as.numeric}\NormalTok{(likert\_scale[.x]))) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{rename\_with}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"item\_"}\NormalTok{, }\FunctionTok{seq\_along}\NormalTok{(.)), }\FunctionTok{everything}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# The manual flip of the reverse{-}coded items}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{c}\NormalTok{(item\_4, item\_9, item\_12, item\_14), }\SpecialCharTok{\textasciitilde{}} \DecValTok{8} \SpecialCharTok{{-}}\NormalTok{ .)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{drop\_na}\NormalTok{()}
+
+\CommentTok{\# We run alpha WITHOUT check.keys}
+\CommentTok{\# Since we already flipped the reverse{-}coded items}
+\NormalTok{reliability }\OtherTok{\textless{}{-}}\NormalTok{ psych}\SpecialCharTok{::}\FunctionTok{alpha}\NormalTok{(items\_only, }\AttributeTok{check.keys =} \ConstantTok{FALSE}\NormalTok{)}
+\CommentTok{\#\textgreater{} Some items ( item\_12 item\_14 ) were negatively correlated with the first principal component and }
+\CommentTok{\#\textgreater{} probably should be reversed.  }
+\CommentTok{\#\textgreater{} To do this, run the function again with the \textquotesingle{}check.keys=TRUE\textquotesingle{} option}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+\CommentTok{\#\textgreater{} In smc, smcs \textless{} 0 were set to .0}
+
+\FunctionTok{print}\NormalTok{(reliability)}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{} Reliability analysis   }
+\CommentTok{\#\textgreater{} Call: psych::alpha(x = items\_only, check.keys = FALSE)}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}   raw\_alpha std.alpha G6(smc) average\_r S/N   ase mean   sd median\_r}
+\CommentTok{\#\textgreater{}        0.7      0.72    0.85      0.13 2.6 0.094  3.6 0.62     0.21}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}     95\% confidence boundaries }
+\CommentTok{\#\textgreater{}          lower alpha upper}
+\CommentTok{\#\textgreater{} Feldt     0.42   0.7  0.89}
+\CommentTok{\#\textgreater{} Duhachek  0.52   0.7  0.89}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}  Reliability if an item is dropped:}
+\CommentTok{\#\textgreater{}         raw\_alpha std.alpha G6(smc) average\_r S/N var.r med.r}
+\CommentTok{\#\textgreater{} item\_1       0.69      0.71    0.88      0.13 2.5  0.15  0.22}
+\CommentTok{\#\textgreater{} item\_2       0.66      0.68    0.86      0.11 2.1  0.14  0.18}
+\CommentTok{\#\textgreater{} item\_3       0.68      0.70    0.85      0.12 2.3  0.15  0.20}
+\CommentTok{\#\textgreater{} item\_4       0.71      0.74    0.88      0.14 2.8  0.15  0.22}
+\CommentTok{\#\textgreater{} item\_5       0.65      0.68    0.87      0.11 2.1  0.15  0.18}
+\CommentTok{\#\textgreater{} item\_6       0.64      0.67    0.85      0.11 2.0  0.14  0.18}
+\CommentTok{\#\textgreater{} item\_7       0.68      0.69    0.87      0.12 2.3  0.15  0.21}
+\CommentTok{\#\textgreater{} item\_8       0.69      0.71    0.87      0.13 2.4  0.15  0.21}
+\CommentTok{\#\textgreater{} item\_9       0.66      0.67    0.87      0.11 2.0  0.15  0.17}
+\CommentTok{\#\textgreater{} item\_10      0.66      0.68    0.85      0.11 2.1  0.14  0.17}
+\CommentTok{\#\textgreater{} item\_11      0.64      0.66    0.83      0.10 2.0  0.13  0.17}
+\CommentTok{\#\textgreater{} item\_12      0.77      0.78    0.88      0.17 3.5  0.13  0.24}
+\CommentTok{\#\textgreater{} item\_13      0.70      0.72    0.89      0.13 2.6  0.15  0.22}
+\CommentTok{\#\textgreater{} item\_14      0.80      0.80    0.91      0.19 4.1  0.10  0.24}
+\CommentTok{\#\textgreater{} item\_15      0.68      0.70    0.86      0.12 2.4  0.15  0.19}
+\CommentTok{\#\textgreater{} item\_16      0.71      0.72    0.88      0.13 2.6  0.15  0.21}
+\CommentTok{\#\textgreater{} item\_17      0.65      0.67    0.84      0.11 2.0  0.14  0.17}
+\CommentTok{\#\textgreater{} item\_18      0.67      0.69    0.90      0.12 2.2  0.15  0.20}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{}  Item statistics }
+\CommentTok{\#\textgreater{}          n  raw.r std.r  r.cor r.drop mean   sd}
+\CommentTok{\#\textgreater{} item\_1  14  0.389  0.37  0.367  0.263  2.2 1.53}
+\CommentTok{\#\textgreater{} item\_2  14  0.681  0.69  0.706  0.595  3.6 1.55}
+\CommentTok{\#\textgreater{} item\_3  14  0.482  0.50  0.413  0.378  3.6 1.39}
+\CommentTok{\#\textgreater{} item\_4  14  0.072  0.10  0.038 {-}0.014  3.0 0.96}
+\CommentTok{\#\textgreater{} item\_5  14  0.708  0.69  0.672  0.603  3.7 1.94}
+\CommentTok{\#\textgreater{} item\_6  14  0.768  0.77  0.780  0.689  4.1 1.77}
+\CommentTok{\#\textgreater{} item\_7  14  0.546  0.55  0.537  0.432  2.8 1.63}
+\CommentTok{\#\textgreater{} item\_8  14  0.399  0.41  0.300  0.274  3.7 1.54}
+\CommentTok{\#\textgreater{} item\_9  14  0.755  0.77  0.765  0.710  3.2 1.05}
+\CommentTok{\#\textgreater{} item\_10 14  0.680  0.69  0.683  0.604  3.6 1.39}
+\CommentTok{\#\textgreater{} item\_11 14  0.807  0.82  0.811  0.744  3.8 1.67}
+\CommentTok{\#\textgreater{} item\_12 14 {-}0.379 {-}0.40 {-}0.506 {-}0.496  5.2 1.67}
+\CommentTok{\#\textgreater{} item\_13 14  0.253  0.26  0.224  0.155  4.3 1.14}
+\CommentTok{\#\textgreater{} item\_14 14 {-}0.811 {-}0.83 {-}0.930 {-}0.855  3.8 1.72}
+\CommentTok{\#\textgreater{} item\_15 14  0.510  0.49  0.452  0.414  4.7 1.33}
+\CommentTok{\#\textgreater{} item\_16 14  0.284  0.29  0.244  0.132  2.6 1.74}
+\CommentTok{\#\textgreater{} item\_17 14  0.754  0.76  0.765  0.694  3.5 1.34}
+\CommentTok{\#\textgreater{} item\_18 14  0.597  0.58  0.600  0.488  3.9 1.66}
+\CommentTok{\#\textgreater{} }
+\CommentTok{\#\textgreater{} Non missing response frequency for each item}
+\CommentTok{\#\textgreater{}            1    2    3    4    5    6    7 miss}
+\CommentTok{\#\textgreater{} item\_1  0.36 0.43 0.07 0.00 0.07 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_2  0.14 0.14 0.14 0.14 0.43 0.00 0.00    0}
+\CommentTok{\#\textgreater{} item\_3  0.07 0.14 0.21 0.29 0.21 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_4  0.00 0.43 0.14 0.43 0.00 0.00 0.00    0}
+\CommentTok{\#\textgreater{} item\_5  0.14 0.21 0.14 0.07 0.14 0.29 0.00    0}
+\CommentTok{\#\textgreater{} item\_6  0.14 0.07 0.07 0.21 0.36 0.07 0.07    0}
+\CommentTok{\#\textgreater{} item\_7  0.29 0.14 0.36 0.00 0.14 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_8  0.07 0.14 0.29 0.14 0.21 0.14 0.00    0}
+\CommentTok{\#\textgreater{} item\_9  0.00 0.21 0.50 0.21 0.00 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_10 0.07 0.14 0.21 0.29 0.21 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_11 0.00 0.36 0.14 0.07 0.21 0.21 0.00    0}
+\CommentTok{\#\textgreater{} item\_12 0.00 0.07 0.14 0.07 0.21 0.21 0.29    0}
+\CommentTok{\#\textgreater{} item\_13 0.00 0.14 0.00 0.36 0.43 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_14 0.00 0.36 0.07 0.29 0.07 0.14 0.07    0}
+\CommentTok{\#\textgreater{} item\_15 0.00 0.07 0.07 0.29 0.29 0.21 0.07    0}
+\CommentTok{\#\textgreater{} item\_16 0.36 0.29 0.07 0.07 0.14 0.07 0.00    0}
+\CommentTok{\#\textgreater{} item\_17 0.07 0.21 0.14 0.29 0.29 0.00 0.00    0}
+\CommentTok{\#\textgreater{} item\_18 0.07 0.14 0.21 0.21 0.21 0.07 0.07    0}
+\end{Highlighting}
+\end{Shaded}
+
+Last, but not least, let's perform a calculation for the inter-item
+correlations. We'll make a correlation matrix so it's easier to analyze:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Correlation Matrix}
+\NormalTok{cor\_matrix }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(items\_only, }\AttributeTok{use =} \StringTok{"pairwise.complete.obs"}\NormalTok{)}
+
+\CommentTok{\# Visualize the matrix}
+\FunctionTok{corrplot}\NormalTok{(cor\_matrix,}
+         \AttributeTok{method =} \StringTok{"color"}\NormalTok{,}
+         \AttributeTok{type =} \StringTok{"upper"}\NormalTok{,}
+         \AttributeTok{order =} \StringTok{"hclust"}\NormalTok{,}
+         \AttributeTok{addCoef.col =} \StringTok{"black"}\NormalTok{,}
+         \AttributeTok{number.cex =} \FloatTok{0.6}\NormalTok{,}
+         \AttributeTok{tl.cex =} \FloatTok{0.7}\NormalTok{,}
+         \AttributeTok{diag =} \ConstantTok{FALSE}\NormalTok{,}
+         \AttributeTok{title =} \StringTok{"Inter{-}Item Correlation Matrix"}\NormalTok{,}
+         \AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{,}\DecValTok{0}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{item2_files/figure-pdf/unnamed-chunk-11-1.pdf}
+\end{center}
+
+And that's it for the code!
 
 
 
