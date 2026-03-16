@@ -10,8 +10,6 @@ book:
   reader-mode: true
   downloads: [pdf, epub]
   site-url: https://mathewkang2004.github.io/stats_book/
-  navbar: 
-    search: true
   chapters:
     - index.qmd
     - intro.qmd
