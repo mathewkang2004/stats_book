@@ -1,0 +1,43 @@
+# Working With The Interface {.unnumbered}
+
+```{r}
+#| echo: false
+source("_common.R")
+```
+
+In this section of the book, I talk about how to navigate through R Studio that you will be using to code with R. I will *not* show you how to use Visual Studio (VS) Code, since I'm assuming you're taught how to use it in ECON 220. I will also *not* show you how to use Jupyter Notebook, Eclipse with StatET, Emacs & ESS, or any other IDEs.
+
+## Downloading R
+
+Before you can begin programming, like all programming languages, you have to download R. You can typically access it by going to CRAN, or the **c**omprehensive **R** **a**rchive **n**etwork (<https://cloud.r-project.org>). A new major version of R comes out once a year, and there are 2-3 minor releases each year. It’s a good idea to update regularly. Upgrading can be a bit of a hassle, especially for major versions that require you to re-install all your packages, but putting it off only makes it worse. This book uses version 4.5.2, so I recommend that you have that version or later.
+
+Next, you have to download an IDE. Think of R as the computer and an IDE as the monitor. Personally, I prefer R Studio because you can immediately start programming once you install it and there's fewer things cluttering the interface. But, in terms of functionality, they are both identical.
+
+## R Studio
+
+You can download R Studio here: <https://posit.co/download/rstudio-desktop/>. RStudio is updated a couple of times a year, and it will automatically let you know when a new version is out, so there’s no need to check back. In my experience, though, R Studio rarely changes with every release, so don't worry about having the latest version if you don't. This book uses Version 2026.01.0+392.
+
+As soon as you open R Studio, you'll see three key regions: the console pane, the environment pane, and the output pane:
+
+```{r}
+#| label: fig-console
+#| fig-cap: "The RStudio IDE has three key regions: type R code in the console pane on the left, look for plots in the output pane on the bottom right, and check for objects and data in the environment pane on the top right."
+#| out.width: "85%"
+
+knitr::include_graphics("images/Console.png", dpi = 270)
+```
+
+The **console pane** is where you type R code, but it is also where R Studio will give you a log of things happening in the background when you run it, including errors. Normally, this is not where you will be typing code unless you want to quickly run a simple line of code. The bulk of your code will be typed in R scripts, which is a special type of file specifically made for storing much longer chunks of code.
+
+The **environment pane** is where you can access and preview objects. Objects are data structures that store things, from a simple vector of integer values (0, 1, 2, etc.) to large, complex datasets. The environment pane comes in handy for:
+
+1. checking the number of **observations** (rows) and **variables** (columns) you have in a dataset, and
+2. ensuring that the objects you created are actually made.
+
+The environment pane is almost never used to do comprehensive quality checks of your datasets, especially if they have observations or variables exceeding the hundreds (which is extremely common). You will use code to do quality checks, which I show later.
+
+Lastly, the **output pane** is where any *visualized* data is spat out for you to see. You will not see numerical outputs here; those will show up in the console. The output pane is where you'll also see all of your files (in the 'Files' tab), packages (in the 'Packages' tab), and more.
+
+## What About When We Collaborate?
+
+Unlike VS Code, which has a 'Live Share' extension that allows multiple people to work on code together in real-time, we will need to use GitHub since R Studio does not have this feature. I will show you how to use GitHub in the next section.

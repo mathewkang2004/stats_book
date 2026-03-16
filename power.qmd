@@ -1,0 +1,385 @@
+# Statistical Power {#sec-statistical-power}
+
+```{r}
+#| echo: false
+
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+source("_common.R")
+```
+
+```{r}
+#| label: fig-microscope
+#| echo: false
+#| out-width: ~
+#| fig-cap: "A common analogy for statistical power is that it acts as a microscope. But why? More info at the bottom."
+
+knitr::include_graphics("images/microscope.jpg", dpi = 270)
+```
+
+Statistical power is based entirely on hypothesis testing. Put it simply, power is how good your hypothesis test is at rejecting Type II errors. Don't know or remember the types of errors in hypothesis testing? Read the hypothesis testing section at the bottom, but if you do know, then feel free to skip to @sec-power.
+
+## Hypothesis Testing
+
+Whenever we're presented with a question that has a definite yes or no answer, like whether a job training program increases average worker productivity, then one of the only ways we can infer this is by doing a hypothesis test.
+
+Let's look at Donald Trump's claims that the national elections were rigged as a case study, and to show you why his ragebaiting may not be as senile as it appears. Trump reports to have received 42% of the popular vote, while Joe Biden received 52%. Let's just say that this is, in fact, the actual percentages but neither Trump nor Biden knows... just us.
+
+Trump is convinced that more people must have voted for him, so he sends out a team to investigate whether the election was rigged. Knowing something about statistics, Trump requests the team to randomly sample 100 voters to record whether or not each person voted for him. Suppose that, for the sample collected, 53 people voted for Trump. The sample estimate of 53% clearly exceeds the reported population value of 42%. So then, should Trump conclude that the election was indeed a fraud and incite another capitol riot?
+
+Obviously, we can't be certain just from the sample estimate alone. Even if only 42% of the population voted for Trump, it is possible that, in a sample of 100, we observe 53 people who did vote for Trump. The question now becomes: How *strong* is the sample evidence against the officially reported percentage of 42%?
+
+Lo and behold the hypothesis test. Let $\theta$ denote the true percentage of the American population that voted for Trump. The hypothesis that the reported results are accurate can be written as:
+
+$$
+\text{H}_0: \theta = 0.42
+$$
+
+This is called the **null hypothesis**. It is standard practice to write the null as $\text{H}_0$, so make that your standard. The null hypothesis is kind of like the criminal justice system: just as a criminal is presumed innocent until proven guilty, the null hypothesis is presumed to be true until the data strongly suggest otherwise. Trump must have strong evidence to win a recount.
+
+On the other hand, the **alternative hypothesis** is that the true proportion voting for Trump in the election is greater than 0.42:
+
+$$
+\text{H}_1: \theta > 0.42
+$$
+
+So to conclude that $\text{H}_0$ is false and that $\text{H}_1$ is true, there must be evidence beyond a reasonable doubt against $H_0$. So, out of 100 votes, how many more need to go to Trump before we think that the evidence is strongly against $H_0$? You, along with most people, would probably agree that 43 votes out of 100 is not enough to overturn the original election results; with a sample size that small, 43 is certainly possible. Likewise, it's not like all 100 people voting for Trump is the only strong evidence to reject the null. So, where's the Goldilock's zone for "beyond a reasonable doubt?"
+
+Researchers not knowing this Goldilock's zone is exactly why so many papers lose their publications. There are two mistakes that arise from hypothesis testing. First is **Type I error**: you reject the null hypothesis when it's actually true. In our election example, if the team rejects $\text{H}_0$ when the true proportion of people voting for Trump is in fact 0.42, then they made a Type I error. Second is **Type II error**: you fail to reject the null hypothesis when it's actually false. If the team concludes that more than 42% of Americans voted for Trump when they actually didn't, they just committed a Type II error.
+
+```{r}
+library(gt)
+library(tibble)
+
+# 1. Create the data with a 'stub' column for the left-hand labels
+data <- tibble(
+  measured = c("True", "False"),
+  reality_true = c("Correct", "Type 2 error (False Negative)"),
+  reality_false = c("Type 1 error (False Positive)", "Correct")
+)
+
+# 2. Build the table
+data %>%
+  gt(rowname_col = "measured") %>%
+  # Label the top-left empty box
+  tab_stubhead(label = "Measured or Perceived") %>%
+  # Clean up column names
+  cols_label(
+    reality_true = "True",
+    reality_false = "False"
+  ) %>%
+  # Add the "Reality" overarching header
+  tab_spanner(
+    label = md("**Reality**"),
+    columns = c(reality_true, reality_false)
+  ) %>%
+  # Center all text
+  cols_align(align = "center") %>%
+  # Color the "Correct" cells green
+  tab_style(
+    style = list(cell_fill(color = "#8db369"), cell_text(weight = "bold")),
+    locations = list(
+      cells_body(columns = reality_true, rows = 1),
+      cells_body(columns = reality_false, rows = 2)
+    )
+  ) %>%
+  # Color the Error text red
+  tab_style(
+    style = cell_text(color = "red", weight = "bold"),
+    locations = list(
+      cells_body(columns = reality_false, rows = 1),
+      cells_body(columns = reality_true, rows = 2)
+    )
+  ) %>%
+  # Add borders to make it look like a grid
+  opt_table_outline() %>%
+  tab_options(
+    table.border.top.style = "solid",
+    table.border.bottom.style = "solid",
+    column_labels.border.bottom.style = "solid",
+    table_body.hlines.style = "solid",
+    table_body.vlines.style = "solid"
+  )
+```
+
+In almost all cases, it's impossible to know with certainty whether an error was committed. But, what we can do to control the damage is calculate the *probability* of making either types of error. This is where **significance levels** come in, which is essentially just the probability of a Type I error. It's typically denoted as alpha ($\alpha$). In math terms, it looks like this:
+
+$$
+\alpha = P(\text{Reject H}_0|\text{H}_0)
+$$
+
+If you remember conditional probability, this reads: "The probability of a Type I error is the probability of rejecting $\text{H}_0$ given that $\text{H}_0$ is true."
+
+But, we have to at least specify what $\alpha$ is. Usually it's $\alpha = 0.05$, which means that if the same test were done an infinite amount of times, then researchers will falsely reject the null 5% of the time. I can safely bet, then, that them rejecting the null is in good faith.
+
+Now, how do we reject Type II errors? This is where statistical power comes in.
+
+## Statistical Power {#sec-power}
+
+**Statistical power** is defined as the ability of a hypothesis test to detect the true positive. Remember that, in our election example, the true positive was represented as $\theta$. Therefore, power can be written as:
+
+$$
+\pi(\theta) = P(\text{Reject H}_0|\theta) = 1 - P(\text{Type II}|\theta)
+$$
+
+Most of the time, you'll see power written as $1-\beta$, where $\beta$ is the probability of a Type II error [$P(\text{Type II}|\theta)$]. I just wrote it out for you to understand the mathematical logic.
+
+Basically, power is just 1 minus the probability of a Type II error. Put it another way, power is the "sensitivity" of our hypothesis test.
+
+:::{.callout-tip}
+## The Microscope Analogy
+There are many ways to adjust a microscope to get a clearer view of tiny objects, like turning coarse and fine adjustment knobs to get a sharper image or increasing the magnification of the lens to zoom in on tinier objects. 
+
+Just as how doing these on a microscope let you distinguish between bacteria and random debris, higher statistical power increases your ability to see true, hidden effects that would otherwise be missed by Type I and Type II errors. The more power, the more accurate our analysis is.
+:::
+In a perfect world, we would want our power to be 1, meaning that our hypothesis test is right 100% of the time. But, since we will never know the Goldilock's zone, this is impossible. Given the parameters of a randomized experiment, how can we tell how powerful our test is?
+
+## Power Analysis
+
+There are three factors in a study that affect the power of your hypothesis tests:
+
+1. The test itself and the statistical significance you assign it ($\alpha = 0.05, 0.10, etc.$)
+2. The magnitude of the effect of interest, aka the strength of the relationship between the exposure/treatment and the dependent variables
+3. The size and variability of the sample used to measure that effect
+
+How these factors influence statistical power is beyond the scope of what you need to learn (if you're curious, though, more info [here](https://online.stat.psu.edu/stat415/book/export/html/845)). There's also [a variety of tests](https://cran.r-project.org/web/packages/pwrss/vignettes/examples.html#1_Generic) you can do, each with their own strengths and weaknesses depending on the nature of your study. 
+
+But, a good rule of thumb to know is that: the bigger and more diverse your sample, the closer the sample is to representing the true population, and the more power your test has. Likewise, the bigger the effect size (how much an exposure affects the dependent variable), the more power. How does a bigger effect size lead to more power? Consider a study where you want to test a new studying method in a group of high school students. If you expect the new studying method to boost students' test scores by only 1 point, then no hypothesis test will have the power to distinguish whether an observed 1-point increase is purely by chance or because of your studying method. On the other hand, if you expect the new studying method to boost students' test scores by 20 points, then your test will have much more power to tell you that a participant scoring 20 more points is not just some random fluke.
+
+A power analysis can be done either before or after your study. These are called *A priori* and *Post hoc* power analyses, respectively. *A priori* power analyses are done to see what sample size you need to have sufficient power for your study. *Post hoc* power analyses are done to see what the power of your study is given the obtained sample size and effect size (assuming the observed effect size in a study equals the true effect size in a population). A lot of statisticians agree that it's usually pointless to do a *Post hoc* power analysis. If a result was statistically significant ($p < 0.5$), then obviously your power is going to be high, and vice versa. But, I still think that it provides good insight, since you are essentially calculating how much you can *trust* your data and the results of all future tests. For our pilot test, we will be doing a combination of both *a priori* and *post hoc* power analyses.
+
+| Name  | When  | Why   |
+|--------|--------|--------|
+| *A priori* ("before the fact")  | Before the study   | To calculate the sample size that will give you adequate power (0.80)
+| *Post hoc* ("after the fact")   | After the study   | To see how much power your study had after data collection
+
+: Types of Power Analyses {.striped .hover}
+
+For almost all studies, the gold standard is to have a power of at least 0.80. In other words, your test has a 20% chance of committing a Type II error, which seems very high when you want your study results to be as accurate as possible. Again, the reason why 0.80 is the gold standard is beyond the scope of what you need to learn. But generally speaking, power increases logarithmically with sample size. In other words, for every 0.01 increase after 0.80, you need an exponentially larger sample size, which can be costly. Because of this, statisticians established that 0.80 is "good enough," though many researchers are now raising the bar, especially for genomics and large-scale clinical trials where having accurate results is much more high-stakes.
+
+Like I said before, there are a lot of hypothesis tests, each having their ways of measuring power. For the purposes of our pilot test, we will be focusing on just one method: the correlation test.
+
+### Pilot Test: *A Priori* Power Analysis
+
+Before we begin the pilot test, it is helpful to know what we can expect from our statistical analyses given the size of our sample and its characteristics. This is especially the case when we consider the limitations of what we can get out of our preliminary study. First of all, our sample size is very small ($n = 15$), so while we already know that our study is, inevitably, going to be underpowered, it is helpful to know exactly how much power we have and how cautious we need to be about making our conclusions. Second, while it's perfectly fine to recruit our peers, there is an inherent "friendship" bias that comes with this. Unless you have a separate personality for each friend you have, then your friend group is probably going to be very like-minded and respond similarly or identically in the survey. This will make the standard deviation *much* smaller than what it actually is in the true population. Summing these factors together, we will have to 1.) acknowledge that our study results will give very misleading estimates, 2.) understand that we may make revisions to the survey that may actually be unnecessary, and 3.) be very flexible with how we interpret the data. Nevertheless, it's better making an educated guess with our analysis than blindly changing the survey without it.
+
+In our pilot test design, the goal of calculating item-to-item correlations and total-item correlations is to find and eliminate items that are collinear (aka duplicates).
+
+:::{.callout-tip}
+In our study, just think of collinearity as "statements in the Likert scale that communicate the same, exact thing."
+
+"I like apples" and "I enjoy eating apples" are collinear statements. Participants will respond the exact same way, which can actually break our calculations in the main study. I say "break our calculations" because collinearity is another way of saying perfect correlations, which will lead to HUGE standard errors. All of our data will come back as being statistically insignificant, even though that might not be the case in the real world.
+:::
+
+Notice that we're mainly trying to find correlations here. The correlation of our items directly measures the effect size of linguistic indifference, since we're quantifying the strength and direction of the relationship between linguistic indifference and how participants respond. This is why our power analysis, both *a priori* and *post hoc*, will involve the correlation test. We want to know: how likely does the *observed* correlation coefficient from the study reflect the *true* correlation coefficient of the real world, given our sample size $n = 15$?
+
+You might be wondering how we measure this before we even get the observed correlation coefficient. We can get around this by setting a baseline correlation, say Pearson's $r = 0.4$, which is considered a **moderate** association. If we set the baseline too *low*, like $r = 0.2$, then we will get higher power, but our interpretations will be meaningless since we wouldn't know whether an observed correlation is actually because of linguistic indifference or chance. On the other hand, if we set the baseline too *high*, like $r = 0.8$, then we will still get higher power since our effect size is so high, but we don't know if the effect size is actually that large. With this, the question now becomes: how likely does the observed correlation coefficient reflect the true one given that there is a correlation at all?
+
+Okay, so we established the mathematical framework of the *a priori* power analysis. Now for some R code. We will use the `pwr` package for this part.
+
+#### Working with the `pwr` package
+
+You can install the package using this single line of code either in your console or in your R script:
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+install.packages("pwr")
+```
+
+Once you load the package using the `library()` function, it is actually pretty simple to run a power analysis. First, you must call an object to calculate power based on your baseline correlation ($r = 0.4$):
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+current_r <- 0.4 # The baseline correlation (r = 0.4)
+current_n <- 15 # The sample size (n = 15)
+```
+
+Here, I create an object called `current_r` for the baseline correlation. Obviously, you call the object whatever you like. I also include another object called `current_n` for the sample size ($n = 15$).
+
+To run the power analysis just takes one line of code, which uses `pwr.r.test()` ('r' for correlation coefficient) in the `pwr` package:
+
+```{r}
+#|include: false
+
+library("pwr")
+```
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+a_priori_pwr <- pwr.r.test(n = current_n, r = current_r, sig.level = 0.05)$power
+```
+
+Here, I set the significance level ($\alpha$) to the standard "0.05." $\alpha$ can actually be larger than 0.05 for our pilot test, given that it's only a "quality control" and there's no major consequences of falsely rejecting the null hypothesis. But, we will just keep it at the gold standard. Also, notice the `$power` at the end. We "append," or add this to the end of our function, because not doing so leads to an output that shows us our sample size (`current_n`), baseline correlation (`current_r`), significance level, power, and whether the test was two-sided or one-sided. We're only interested in the power, though, so we append $power to tell R: "only show the final power value and ignore everything else."
+
+What do we get by running this?
+
+```{r, echo=TRUE, message=TRUE}
+print(a_priori_pwr)
+```
+
+Based on a sample size of 15 and an estimated effect size of 0.40, we get a power of 0.326. In plain English, the probability that we commit a Type II error is $1 - 0.326 = 0.674$ or 67.4%. Basically, we're in the trenches... but that doesn't mean that our data analysis won't be valuable. We'll at least correctly interpret the data 33% of the time, which is better than 0%.
+
+So, what about *after* we obtain our sample and collect our data?
+
+### Pilot Test: *Post Hoc* Power Analysis
+
+Our approach to measure power changes after we have actual data to work with compared to "guesstimating" before the pilot test. Before, we used a baseline correlation in our power analysis as a theoretical comparison to the true correlation. Now, the goal of the power analysis shifts to how *well* we can trust the actual correlation we got from participant data.
+
+To achieve this goal, the first step is comparing the sample distribution of linguistic indifference to the population distribution of linguistic indifference. We're doing this to see and, hopefully, prove that the linguistic indifference we observed isn't just random noise. We would see that linguistic indifference exists if the sample distribution is similar to the population distribution:
+
+```{r}
+#| label: fig-ex-dist
+#| echo: false
+#| out-width: ~
+#| fig-cap: "Something like this, where the red is the sample distribution and the gray is the population distribution. Notice how the mean (where the peak is on the x-axis) is the same."
+
+knitr::include_graphics("images/distribution.png", dpi = 270)
+```
+
+There's just one problem: there *isn't* a known population distribution for linguistic indifference since we're the first people measuring it! So, how do we compare? There is, you guessed it, another workaround to this. If you don't know what the **Central Limit Theorem (CLT)** is, it states that the distribution of a sample approaches a normal, "bell curve" distribution as the sample size becomes larger, regardless of the population's original distribution shape. We can do a simple thought experiment, then. If we got all American college students to take our survey, regardless of whether the items actually reflected linguistic indifference or not, you will see that the frequency of people choosing the midpoint of our 7-point scale (4 = neither agree nor disagree) is largest compared to "extreme" answers (1 = strongly disagree or 7 = strongly agree) since people are less likely to feel that strongly about our statements. Don't believe me? You can even simulate this [here](https://onlinestatbook.com/stat_sim/sampling_dist/).
+
+So we established that the midpoint of the 7-point scale (which is 4) is the theoretical population mean for each item. Taking the midpoint and multiplying it by the 18 items on the survey gives us the total, true population mean ($4 \times 18 = 72$). In words, this is the assumed, total score on the Likert scale for the population. Now what about the standard deviation? CLT would predict that the standard deviation ($\sigma$) is 1 for normal distributions. But, we need to be more careful with our assumptions. While it's true that our theoretical student population is more likely to pick towards the midpoint of our scale, assuming that our standard deviation is 1 means that almost 100% of students score between 71 and 73 points in total, which is too small of a margin for us to likely see for something as complex as linguistic indifference. On the other hand, it is much more probable if $\sigma = 10$, since the student population is diverse with various opinions. This also equates to our "normal" spread of students scoring between 62 and 82 total points, which is a much bigger range that we'd expect to see.
+
+We successfully concluded that the true, population mean is 72 points ($\mu = 72$) and the standard deviation is 10 points ($\sigma = 10$). Let's start comparing. Note that, for this demonstration, I am going to create *simulated* pilot data based on reasonable expectations of what our sample data might look like in the real world. I will show all of my code if you want to reproduce this. We will use the `ggplot2`, `dplyr`, and `Rmisc` packages for this part.
+
+#### Working with `ggplot2`, `dplyr`, and `Rmisc`
+
+You can install the packages just like you installed the `pwr` package, but there's an easier way to do this if you have multiple packages you want to install. `pacman` is a package that makes it easier to install and load packages all at once. Every time you need another package, just include it in the list of packages you already have in `p_load()` and run.
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(ggplot2, dplyr, Rmisc)
+```
+
+Once you load the packages, you must establish the theoretical parameters that we talked about earlier:
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+mu_pop <- 72 # The population mean (mu = 72)
+sd_pop <- 10 # The population standard deviation (sigma = 10)
+```
+
+For the next step, I'll be simulating pilot data using the `set.seed()` function. Any integer that you put in it will generate a set of pseudo-random data corresponding to that integer. For example, if the data for seed 165 generated the vector [1,2,3], it will always generate that same vector for anyone using that seed. This is to ensure that if other people wanted to reproduce your code, they will have the same data set. We'll use seed 42 for this example.
+
+```{r,results='hide', echo=TRUE, message = FALSE}
+set.seed(42)
+pilot_scores <- rnorm(14, mean = 74, sd = 8)
+# Replace this with your vector of 15 total scores
+# Example: pilot_scores <- c(72, 68, 80, ...)
+```
+
+Here, the `rnorm()` function is used to generate a vector of random numbers that follow a normal distribution. The first number is the number of observations, which is 14 for the sample size in our case. The second number is the mean, which I expect is 74 in our sample but it can be very different in the real world. The third number is the standard deviation, which I'll assume is 8 for our sample. Once you have actual data, though, you won't use the code above and just create a vector of the total scores:
+
+Next, we must perform a t-test. This is to confirm that we can assume that the sample we drew was from our population of interest, as long as the p-value is greater than 0.05. Don't worry about printing the calculation afterwards. We can visualize this on our plot later. In our demonstration, I will be "pasting" the results of the t-test into the subtitle.
+
+```{r,results='hide', echo=TRUE, message = FALSE}
+# Compare the pilot mean to the theoretical 72
+t_result <- t.test(pilot_scores, mu = mu_pop)
+d_value <- (mean(pilot_scores) - mu_pop) / sd_pop # Cohen's d
+
+# Create the subtitle for our plot that contains our calculations
+subtitle_text <- paste0("t: ", round(t_result$statistic, 2), # 2 = round to the hundredths digit
+                        ", df: ", t_result$parameter,
+                        ", p-value: ", round(t_result$p.value, 4), # 4 = round to the ten-thousandths digit
+                        ", Cohen's d: ", round(d_value, 2))
+```
+
+You may have noticed that we're calculating what's called Cohen's $d$. **Cohen's $d$** is a measure of effect size, similar to Pearson's $r$. But, it's different in that it is the standardized difference between two means. In other words, while a p-value tells you if a result is statistically significant, Cohen's $d$ tells you how large or meaningful that difference actually is in practical terms. In our case, we're measuring this to see how big the difference is between the sample mean and the population mean. As the difference increases, Cohen's $d$ increases, which means that linguistic indifference is more likely to exist in our sample! Notice, also, how our calculation for this value matches the formula of Cohen's $d$:
+
+$$
+d = \frac{\overline{x} - \mu}{\sigma}
+$$
+
+where $d$ is Cohen's $d$, $\overline{x}$ is the sample mean, $\mu$ is the population mean, and $\sigma$ is the standard deviation.
+
+Next, similar to how you need a spreadsheet for Excel to visualize your data, you need to make a spreadsheet in R. In technical terms, this spreadsheet is called a **data frame**. We'll be making one for the population curve:
+
+```{r,results='hide', echo=TRUE, message = FALSE}
+# Create the data frame for the population curve
+x_range <- seq(30, 100, length.out = 200)
+pop_density <- dnorm(x_range, mean = mu_pop, sd = sd_pop)
+pop_df <- data.frame(x = x_range, y = pop_density)
+```
+
+Let's go over what functions I used here. `seq()` creates a regular vector of numbers based on a starting point, an ending point, and an interval. This serves as our x-axis for the plot. So, if I were to translate what I did in words, it's basically "*create 200 evenly spaced numbers between 30 and 100*."
+
+`dnorm()` calculates the *height* of the normal distribution curve at any given point, which in our case is 72 for the population mean. Lastly, `data.frame()` is the function you need to make an R spreadsheet.
+
+Now, we can finally visualize the plot:
+
+```{r, echo = TRUE, message = TRUE}
+# Generate the plot
+ggplot() +
+  # Draw the population curve (dashed line)
+  geom_line(data = pop_df, aes(x = x, y = y), color = "grey50", linetype = "dashed", size = 1) +
+  geom_vline(xintercept = 72, linetype = "dashed", color = "red") + # Dashed line through the population mean
+  
+  # Draw the pilot sample curve (solid line)
+  geom_density(data = data.frame(x = pilot_scores), aes(x = x), color = "#E07A5F", size = 1) +
+
+  
+  # Add the mean point and confidence interval (CI) bar for our pilot sample (the horizontal bar in our image)
+  stat_summary(data = data.frame(x = pilot_scores, y = 0.045), aes(x = x, y = y), fun.data = mean_cl_normal, geom = "errorbarh", color = "#E07A5F", height = 0.002) +
+  stat_summary(data = data.frame(x = pilot_scores, y = 0.045), aes(x = x, y = y), fun = mean, geom = "point", color = "#E07A5F", size = 3) +
+  
+  # Add the mean point for the population (acts as a static reference)
+  annotate("point", x = mu_pop, y = 0.045, color = "grey50", size = 3) +
+  
+  # Final formatting
+  labs(
+    title = "Pilot Sample vs. Theoretical Population",
+    subtitle = subtitle_text,
+    y = "Probability (Density)",
+    x = "Linguistic Indifference Score (Total Sum)"
+  ) +
+  theme_minimal()
+```
+
+I won't get into the details of how I made this since I'd be writing a whole essay, so refer to this [cheat sheet](https://posit.co/wp-content/uploads/2022/10/data-visualization-1.pdf) if you want to know how. 
+
+Doing a quick analysis would show that our simulated sample distribution of linguistic indifference is similar to the population distribution! There are a few key features of the visualization that tell us why. First, notice that the sample mean (the orange peak) is to the right of the population mean (the gray peak). Because the majority of the sample's total scores is concentrated above 72, this suggests that our simulated group of 14 students generally leans toward linguistic indifference. Second, there are no outliers on the low end (in the 40s or 50s), meaning none of the participants are "linguistic enthusiasts." In fact, only 2 people (represented by the orange dots at the top) scored less than 72, hinting further that our sample is linguistically indifferent.
+
+The statistics in our subtitle tell a more complete story. Let's look at the t-statistic, shown as "t" in the subtitle. The **t-statistic** is a measure of how many units of standard error the sample mean is from the population mean. In plain English, this tells us the ratio of the "signal" to the "noise" in our data. It is often calculated in hypothesis testing to tell researchers how far their data is from the null hypothesis, with a greater t-statistic suggesting that there's a greater probability of rejecting the null hypothesis. In the social sciences, a t-statistic with an absolute value greater than 1.96 is considered "sufficiently high" for statistical significance. In our case, the t-statistic is 2.78, which means that the "signal" (the difference between the sample and population means) is more than twice as strong as the "noise" or random variation in our data.
+
+Our p-value ($p = 0.0157 < 0.05$) confirms statistical significance. So, we can say with *mild* confidence that our pilot sample is linguistically indifferent. I say "mild confidence" because our degrees of freedom ($n-1$) are still very small, and recall that a lower $df$ means bigger tails in our distribution. In other words, the margin for error is a lot bigger than if we had 1,000 students.
+
+So far, we evaluated with the t-test whether the difference is "real." Cohen's $d$ tells us how big and meaningful the difference is in the real world. In our sample, Cohen's $d$ is 0.62, which is considered a "medium" effect size (0.5 = medium, and 0.8 = large). In words, linguistic indifference plays a moderate, but noticeable role in influencing the responses from our sample. This is still good news! If Cohen's $d$ was 0.2 instead, which is small, we wouldn't be sure whether our sample scored higher than the population due to linguistic indifference or some other force. This would be more troubling.
+
+Nevertheless, as with all things in statistics, we can never say with 100% certainty that our pilot sample is linguistically indifferent. There are still many issues with *how* we obtained our sample that can make our results biased. Perhaps we accidentally cherry-picked the linguistically indifferent. There is also the possibility of sampling bias like I mentioned earlier. So, how confident can we be with our assertions, both from this analysis and the next? 
+
+#### Working with the `pwr` package (again)
+
+In our *a priori* power analysis, we used a baseline effect size as a "guesstimation" of the pilot study's power given a sample size of 15. Now that we have an actual effect size, we can run the `power.t.test()` function to see what our power is given our sample:
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+post_hoc_pwr <- pwr.t.test(n = 14, d = 0.62, sig.level = 0.05, type = "one.sample", alternative = "two.sided")$power
+```
+
+We keep the significance level ($\alpha$) the same as before. We change a few parameters compared to the *a priori* analysis, though. `type` tells R Studio the specific mathematical structure of our study. It defines exactly what groups are being compared to calculate power. We use `one.sample` because we are trying to compare a single group's mean to a theoretical value (in our case, the population mean of 72). `alternative` essentially asks whether we want to do a one-sided or two-sided t-test. Since linguistic scores can move in either direction, we'll use two-sided.
+
+:::{.callout-tip collapse="true"}
+## Can you guess what `two.sample` is trying to compare?
+
+If you were to use `two.sample` instead, you're basically telling R to compare the means of two *independent* groups to see if they differ from each other. For example, if you wanted to compare linguistic indifference scores of pre-med students versus humanities students, then `two.sample` is the way to go.
+
+Obviously, this is not what we're trying to compare. If we mistakenly put `two.sample` in the function, R would assume we had two groups of 7 students each, which would make our power look much lower than it actually is. Can you guess why the power would be lower? Think about it.
+:::
+
+What do we get by running this?
+
+```{r, echo=TRUE, message=TRUE}
+print(post_hoc_pwr)
+```
+
+Based on the characteristics of our sample and their responses, we get a power of 0.574. In plain English, the probability that we commit a Type II error is $1 - 0.574 = 0.426$, or 42.6%. Compared to our *a priori* analysis and the 80% threshold I mentioned before, we are still under-powered. This goes back to the idea of stating our assertions with *mild* confidence. In our distribution analysis, the medium effect size we found wasn't necessarily fake; our t-statistic and p-value ruled out the possibility of a type I error. However, it's important to understand that, in low-powered studies, the only way to get a p-value below 0.05 is if the sample happens to show an unusually large effect. If the "true" indifference in the population is actually small ($d = 0.30$), our study of 14 people likely would have found nothing. But, because we *did* find something, it's possible that our sample of 14 friends is slightly more indifferent than the average student. Put it simply, low power means that the magnitude of our effect size ($d = 0.62$) could have been exaggerated. This is called a **Type M Error** (m for magnitude).
+
+We dodged a bullet by finding a statistically significant effect in our distribution analysis, but whose to say that our next analysis would lead to "no significance," even if the population is actually indifferent? It only takes a coin toss for us to be wrong.
+
+## Conclusion
+
+Let's review the three factors in a study that affect the power of hypothesis testing again:
+
+1. The test itself and the statistical significance you assign it ($\alpha = 0.05, 0.10, etc.$)
+2. The magnitude of the effect of interest, aka the strength of the relationship between the exposure/treatment and the dependent variables
+3. [The size and variability of the sample used to measure that effect]{.mark}
+
+To see why the last, highlighted factor is so important, try running the *post-hoc* power analysis on your own, but with increasingly larger sample sizes. You'll soon find out that, by including just 9 more people in the pilot test ($n = 23$), we would have reached a power that reaches the 80% gold standard threshold. With just 9 more people, it would have made a world of difference on how confidently we can interpret our results.
+
+Obviously, it is not that simple to ask 9 more friends to participate. Even more, we probably would've come across people that either increase or decrease the observed effect size drastically. That is, unless we look for people with very specific personalities to make sure that our Cohen's $d$ stays at 0.62 as the sample size increases, which is literally impossible. This shows us why Cohen's $d$ can be so unstable unless we have high power or if linguistic indifference is just THAT obvious, which would show up as a very high Cohen's $d$.
+
+So, while a study being under-powered takes away some credibility, don't sweat it too much. With our resources and a study on a topic as complex as ours, it's normal (and expected) for it to be this way. Next, let's move on to the real stuff: item-to-item correlations.

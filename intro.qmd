@@ -1,0 +1,50 @@
+# Introduction {#sec-intro .unnumbered}
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+The goal of "The Data Analysis Handbook" is to help you learn both the fundamental skills required to do basic data science and the most important tools in R that will allow you to collect, clean, and analyze data efficiently and **reproducibly**.
+
+## What you will learn
+
+The book will generally follow the same structure of a typical data science project of this kind, which looks something like this.
+
+Obviously, if you're working with R, then unless you're a web or document designer, then you're working with a set of data. So, first you must **import** your data into R. Usually, you'll import .csv, .xlsx, or .xls files.
+
+Once you've imported your data, it is always a good rule of thumb to **clean** it. Cleaning data means "storing it in a consistent form that matches the semantics of the dataset with how it is stored." Or put it another way, organizing it in a way that is easy to work with. Clean data is essential because, without it, you will be spending more time figuring out why your code breaks rather than answering any questions.
+
+Once you have clean data, you will usually **transform** it. Transformation is when you narrow in on observations that you are interested in (like looking at Medicare data for one county vs the entire United States - shoutout ECON470!), create new variables that are functions of existing variables (like computing speed from distance and time), and calculating a set of summary statistics (counts and means).
+
+::: {.callout-note icon=false}
+
+## For The Project
+
+I imagine that, for our research, we will rarely be transforming our data to narrow in on certain observations or variables. But, for the sake of learning how to do it for future classes, I include a section talking about how to do this.
+
+:::
+
+Once you have clean & transformed data with the variables you need, we finally get to the analysis stage. There are two ways to do this: visualization and models.
+
+**Visualization**, as the name suggests, is when you produce graphs, plots, and charts from your data. A good visualization will show you things you didn't expect or raise new questions about the data. A good visualization might also hint that you're asking the wrong question or that you need to collect different data. Visualizations can surprise you, or they can confirm your initial hypotheses. But, they don't scale particularly well because they require a human to interpret them. There are also bad visualizations:
+
+```{r}
+#| label: trump-steel
+#| fig-cap: A simple bar graph comparing total U.S. steel production between 2024 and 2025, uploaded on Facebook by the White House. The U.S. is now the steel empire of the world!!!! Until you notice that the bottom of the y-axis is set at 80.2...
+#| out.width: "50%"
+
+knitr::include_graphics("images/trump.jpg", dpi = 270)
+```
+
+Of course, this is a blatant example of a bad visualization. But, in many ways, visualizations that you think are reasonable can subtly lead you to an incorrect interpretation. For a classic example of subtly misleading visualizations, see [the 2018 Living Planet Report](https://ourworldindata.org/living-planet-index-decline) by the World Wildlife Fund (WWF).
+
+Then, how do we assist human interpretation to be more accurate? **Models** are great tools for this since they are fundamentally mathematical, so they generally scale well. For the purposes of keeping things simple, I do not include models here, but you can read more in [Tidy Modeling with R](https://www.tmwr.org) by Max Kuhn and Julia Silge.
+
+Lastly, of course, there's **communicating** the data that you painstakingly cleaned, transformed, and visualized into something that an audience can interpret with ease. Obviously, what's the point of modeling and visualizing data when you're the only person that can understand it? Personally, I think this is the most fun part of programming with R, and I think you'll have fun seeing your data look colorful and beautiful, too!
+
+## How This Book Is Organized
+
+This book was specifically written for the purpose of making data collection and analysis for the research team of *Patterns of Linguistic Indifference in the American College Context* easy to understand. Because of this, the chapters are written in the order at which we conducted the study. The progression of the book, then, should largely reflect what you would typically expect from a quantitative research study that involves validating a scale.
+
+Just so that you have fun working with R, I begin talking about the visualization and transformation process first. Cleaning data, in my experience, is boring and, in many cases, frustrating. While I don't recommend skipping to the section that talks about cleaning data (for your sanity), you can navigate to that in the table of contents on the left for desktop users, or the dropdown menu by clicking the book icon at the top for mobile users. 

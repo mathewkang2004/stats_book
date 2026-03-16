@@ -1,0 +1,32 @@
+/* Container to keep the zoom contained */
+.zoom-container {
+  overflow: visible; 
+  display: inline-block;
+  margin: 10px;
+}
+
+/* The actual image styling */
+.zoom-container img {
+  transition: transform 0.3s ease-in-out;
+  cursor: zoom-in;
+  border-radius: 5px; /* Optional: makes it look cleaner */
+}
+
+/* The hover effect */
+.zoom-container img:hover {
+  transform: scale(1.5); /* Increases size by 50% */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* Adds depth when zoomed */
+  z-index: 100;
+  position: relative;
+}
+
+/* This targets the code blocks where your tree lives */
+pre code, .cell-output-display pre {
+  color: var(--quarto-body-color) !important;
+  background-color: var(--quarto-secondary-bg) !important;
+}
+
+/* Optional: Add a subtle border that also changes color */
+pre {
+  border: 1px solid var(--quarto-border-color) !important;
+}

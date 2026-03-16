@@ -1,0 +1,42 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - styles.css
+
+book:
+  title: "The Data Analysis Handbook"
+  author: "Mathew Kang"
+  reader-mode: true
+  downloads: [pdf, epub]
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - interface.qmd
+    - github.qmd
+    - rules.qmd
+    - part: pilot_test.qmd
+      chapters:
+      - power.qmd
+      - item2.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    css: /styles.css
+    theme:
+      light: cosmo
+      dark: [cosmo, "css/theme-dark.scss"]
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    toc-title: "On this page"
+    number-sections: true
+  pdf:
+    documentclass: scrreprt
+    # include-in-header: tex/preamble.tex
+    # include-before-body: tex/frontpage.tex
+  epub:
+    cover-image: img/cover_page_scriberia.png
+

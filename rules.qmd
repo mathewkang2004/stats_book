@@ -1,0 +1,121 @@
+# Establishing Ground Rules {#sec-rules .unnumbered}
+
+```{r}
+#| echo: false
+source("_common.R")
+```
+
+```{r}
+#| echo: false
+#| out-width: "75%"
+
+knitr::include_graphics("images/rules.jpg", dpi = 270)
+```
+
+As you may have already guessed, GitHub offers a collaborative workflow where one person pushes an updated version of a project to a repo, the other pulls and builds on that version, and vice versa. From the way "push" and "pull" were termed, it is indeed a tug-of-war that ultimately leads to a complete project. But, the fact that neither GitHub nor R Studio allows for real-time collaboration complicates things. If I push broken code, it not only pollutes the Git history (which should be clean to have an accurate timeline), but you'll pull the latest changes that won't work unless you (or I) fix my mistake. Obviously, this is incredibly inefficient because 1.) you'd have to let me know that the code is broken or fix it yourself (which isn't always possible) and 2.) one of us has to commit and push these changes again, polluting our history even more.
+
+Code is extremely case-sensitive. This means that with using GitHub comes the responsibility of pushing code that *works*. In our setup, the repo will be our "source of truth." I establish these rules to not only streamline our project, but to avoid major headaches with code that doesn't work.
+
+## Rule 1: All pushed code will be optimized and functional
+
+"Optimized" means that the code is neat and concise. In other words, no R scripts should have 2 or more chunks of code that have identical functions. By keeping things short, it will be easy for all parties to follow along. This does not mean that any code we push is final. Of course, it is always okay to push "works in progress," but the code should still work and be clean enough for someone else to understand.
+
+To put it simply, all pushes will be atomic. This means that each push should represent one logical step forward, never backward. We will avoid "mega-pushes" where one of us changes 50 files across 10 different R scripts at once.
+
+## Rule 2: All pushed code will be reproducible
+
+This is arguably the most important rule. In coding, **reproducibility** means that I should be able to run your exact code on my computer without errors. Code doesn't just have to be broken for it to be un-reproducible. Even using file paths unique to your computer to **read** (import) or **write** (export) .csv or .xlsx files can make un-reproducible code.
+
+For example, say I read a csv from my iCloud drive using this file path:
+
+```{r, echo = TRUE, message = FALSE}
+data <- read.csv("/Users/mwkang/Library/Mobile Documents/com~apple~CloudDocs/statistical_tools/data/ling-data.csv")
+```
+
+Immediately, all code wouldn't work for you because the file path for your iCloud drive is different from mine.
+
+Therefore, we will use what's called a **relative path**. This is a file path that specifies a location of a file in relation to the current **working directory**. A working directory is the active folder where R Studio currently operates and executes commands. Put it another way: if the project is a house, the working directory is the room you're currently standing in. If you say "pick up the book," it only works if the book is in the same room as you. Relative paths are directions from that room.
+
+How do you know what your working directory is? Simply type `getwd()` in the R console and the last folder in the path is your working directory. It should always be set to whatever folder the .Rproj file is in (in our case, it's "ling_data").
+
+::: {.callout-note collapse = "true"}
+## My working directory isn't the main folder?
+Go to the folder with the .Rproj in the output pane. Click "More" (the blue gear icon), then "Set As Working Directory".
+
+```{r}
+#| echo: false
+#| out-width: "75%"
+
+knitr::include_graphics("images/rules2.png", dpi = 270)
+```
+:::
+
+Going back to the example, if I read the csv using the relative path and everyone's working directory is set correctly:
+
+```{r, echo = TRUE, message = FALSE}
+data <- read.csv("data/ling-data.csv")
+```
+
+Not only does this shorten the code, it will also work for all parties, assuming everyone has a folder named "data" with the csv inside. Using relative paths requires that everyone has the same **directory**, or folder structure, which leads us to rule 3.
+
+## Rule 3: All parties will use the same directory
+
+For us to be in the same room, we have to be in the same house. Therefore, our directories have to be the same for our code to work. I already have the directory for the pilot test set up in GitHub, so you can just pull from the repo to access it. But, the entire directory should look like this:
+
+```text
+ling_data
+|   README.md
+|   LD_data.Rproj
+|
+|---data (not to be tracked by Git)
+|   |  input
+|   |  output
+|
+|---main_study
+|   |---data-code
+|   |---analysis
+|   |---results
+|   |   final-write.pdf
+|
+|---pilot_study
+|   |---round-1
+|   |   |---data-code
+|   |   |---analysis
+|   |   |---results
+|   |
+|   |---round-2
+|   |   |---data-code
+|   |   |---analysis
+|   |   |---results
+|   |
+|   |---round-3
+|   |   |---data-code
+|   |   |---analysis
+|   |   |---results
+|   |
+|   |---round-f
+|   |   |---data-code
+|   |   |---analysis
+|   |   |---results
+|
+```
+
+Going through each folder one-by-one:
+
+1. [data]{.underline}: Under "input" is where all of the raw data files are going to be, both for the pilot and main studies. Under "output" is where all of the clean data files are going to be. We want to make sure that the data folder is not in the repo, for participant privacy and because it's redundant.
+
+2. [data-code]{.underline}: All code that corresponds to cleaning the dataset and exporting it to the "output" folder will be here.
+
+3. [analysis]{.underline}: All code where we analyzed the data or made visuals will be stored here.
+
+4. [results]{.underline}: If we want to export the visuals as a .png or .pdf, they will be stored here. Final write-ups and drafts will also be stored here.
+
+Structuring our directory like this is simple and neat. We won't have to create new folders with this directory structure.
+
+## Rule 4: No spaces in file names
+
+While spaces won't really be an issue when reading files in R Studio, it is taboo to put spaces in file names. Whenever there NEEDS to be a space, stick to using hyphens.
+
+## Rule 5: Separate code for data analysis accordingly
+
+When we analyze data or make visuals, we don't want all of our code to be in a single R script. Not only will it be super long, but it will be hard to track errors or redundancies. If you have an R script where one chunk of code is for power analysis and another is for item-to-item correlations, separate them into two different R scripts.

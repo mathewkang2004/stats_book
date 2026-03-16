@@ -1,0 +1,1445 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{anyfontsize}
+\usepackage{multirow}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The Data Analysis Handbook},
+  pdfauthor={Mathew Kang},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{The Data Analysis Handbook}
+\author{Mathew Kang}
+\date{}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\bookmarksetup{startatroot}
+
+\chapter*{Welcome.}\label{welcome.}
+\addcontentsline{toc}{chapter}{Welcome.}
+
+\markboth{Welcome.}{Welcome.}
+
+\begin{center}
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{images/giphy.gif}
+\end{center}
+
+\bookmarksetup{startatroot}
+
+\chapter*{Introduction}\label{sec-intro}
+\addcontentsline{toc}{chapter}{Introduction}
+
+\markboth{Introduction}{Introduction}
+
+The goal of ``The Data Analysis Handbook'' is to help you learn both the
+fundamental skills required to do basic data science and the most
+important tools in R that will allow you to collect, clean, and analyze
+data efficiently and \textbf{reproducibly}.
+
+\section*{What you will learn}\label{what-you-will-learn}
+\addcontentsline{toc}{section}{What you will learn}
+
+\markright{What you will learn}
+
+The book will generally follow the same structure of a typical data
+science project of this kind, which looks something like this.
+
+Obviously, if you're working with R, then unless you're a web or
+document designer, then you're working with a set of data. So, first you
+must \textbf{import} your data into R. Usually, you'll import .csv,
+.xlsx, or .xls files.
+
+Once you've imported your data, it is always a good rule of thumb to
+\textbf{clean} it. Cleaning data means ``storing it in a consistent form
+that matches the semantics of the dataset with how it is stored.'' Or
+put it another way, organizing it in a way that is easy to work with.
+Clean data is essential because, without it, you will be spending more
+time figuring out why your code breaks rather than answering any
+questions.
+
+Once you have clean data, you will usually \textbf{transform} it.
+Transformation is when you narrow in on observations that you are
+interested in (like looking at Medicare data for one county vs the
+entire United States - shoutout ECON470!), create new variables that are
+functions of existing variables (like computing speed from distance and
+time), and calculating a set of summary statistics (counts and means).
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-note-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title={For The Project}, colback=white, arc=.35mm, toprule=.15mm]
+
+I imagine that, for our research, we will rarely be transforming our
+data to narrow in on certain observations or variables. But, for the
+sake of learning how to do it for future classes, I include a section
+talking about how to do this.
+
+\end{tcolorbox}
+
+Once you have clean \& transformed data with the variables you need, we
+finally get to the analysis stage. There are two ways to do this:
+visualization and models.
+
+\textbf{Visualization}, as the name suggests, is when you produce
+graphs, plots, and charts from your data. A good visualization will show
+you things you didn't expect or raise new questions about the data. A
+good visualization might also hint that you're asking the wrong question
+or that you need to collect different data. Visualizations can surprise
+you, or they can confirm your initial hypotheses. But, they don't scale
+particularly well because they require a human to interpret them. There
+are also bad visualizations:
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.5\linewidth,height=\textheight,keepaspectratio]{images/trump.jpg}
+
+}
+
+\caption{A simple bar graph comparing total U.S. steel production
+between 2024 and 2025, uploaded on Facebook by the White House. The U.S.
+is now the steel empire of the world!!!! Until you notice that the
+bottom of the y-axis is set at 80.2\ldots{}}
+
+\end{figure}%
+
+Of course, this is a blatant example of a bad visualization. But, in
+many ways, visualizations that you think are reasonable can subtly lead
+you to an incorrect interpretation. For a classic example of subtly
+misleading visualizations, see
+\href{https://ourworldindata.org/living-planet-index-decline}{the 2018
+Living Planet Report} by the World Wildlife Fund (WWF).
+
+Then, how do we assist human interpretation to be more accurate?
+\textbf{Models} are great tools for this since they are fundamentally
+mathematical, so they generally scale well. For the purposes of keeping
+things simple, I do not include models here, but you can read more in
+\href{https://www.tmwr.org}{Tidy Modeling with R} by Max Kuhn and Julia
+Silge.
+
+Lastly, of course, there's \textbf{communicating} the data that you
+painstakingly cleaned, transformed, and visualized into something that
+an audience can interpret with ease. Obviously, what's the point of
+modeling and visualizing data when you're the only person that can
+understand it? Personally, I think this is the most fun part of
+programming with R, and I think you'll have fun seeing your data look
+colorful and beautiful, too!
+
+\section*{How This Book Is Organized}\label{how-this-book-is-organized}
+\addcontentsline{toc}{section}{How This Book Is Organized}
+
+\markright{How This Book Is Organized}
+
+This book was specifically written for the purpose of making data
+collection and analysis for the research team of \emph{Patterns of
+Linguistic Indifference in the American College Context} easy to
+understand. Because of this, the chapters are written in the order at
+which we conducted the study. The progression of the book, then, should
+largely reflect what you would typically expect from a quantitative
+research study that involves validating a scale.
+
+Just so that you have fun working with R, I begin talking about the
+visualization and transformation process first. Cleaning data, in my
+experience, is boring and, in many cases, frustrating. While I don't
+recommend skipping to the section that talks about cleaning data (for
+your sanity), you can navigate to that in the table of contents on the
+left for desktop users, or the dropdown menu by clicking the book icon
+at the top for mobile users.
+
+\bookmarksetup{startatroot}
+
+\chapter*{Working With The Interface}\label{working-with-the-interface}
+\addcontentsline{toc}{chapter}{Working With The Interface}
+
+\markboth{Working With The Interface}{Working With The Interface}
+
+In this section of the book, I talk about how to navigate through R
+Studio that you will be using to code with R. I will \emph{not} show you
+how to use Visual Studio (VS) Code, since I'm assuming you're taught how
+to use it in ECON 220. I will also \emph{not} show you how to use
+Jupyter Notebook, Eclipse with StatET, Emacs \& ESS, or any other IDEs.
+
+\section*{Downloading R}\label{downloading-r}
+\addcontentsline{toc}{section}{Downloading R}
+
+\markright{Downloading R}
+
+Before you can begin programming, like all programming languages, you
+have to download R. You can typically access it by going to CRAN, or the
+\textbf{c}omprehensive \textbf{R} \textbf{a}rchive \textbf{n}etwork
+(\url{https://cloud.r-project.org}). A new major version of R comes out
+once a year, and there are 2-3 minor releases each year. It's a good
+idea to update regularly. Upgrading can be a bit of a hassle, especially
+for major versions that require you to re-install all your packages, but
+putting it off only makes it worse. This book uses version 4.5.2, so I
+recommend that you have that version or later.
+
+Next, you have to download an IDE. Think of R as the computer and an IDE
+as the monitor. Personally, I prefer R Studio because you can
+immediately start programming once you install it and there's fewer
+things cluttering the interface. But, in terms of functionality, they
+are both identical.
+
+\section*{R Studio}\label{r-studio}
+\addcontentsline{toc}{section}{R Studio}
+
+\markright{R Studio}
+
+You can download R Studio here:
+\url{https://posit.co/download/rstudio-desktop/}. RStudio is updated a
+couple of times a year, and it will automatically let you know when a
+new version is out, so there's no need to check back. In my experience,
+though, R Studio rarely changes with every release, so don't worry about
+having the latest version if you don't. This book uses Version
+2026.01.0+392.
+
+As soon as you open R Studio, you'll see three key regions: the console
+pane, the environment pane, and the output pane:
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.85\linewidth,height=\textheight,keepaspectratio]{images/Console.png}
+
+}
+
+\caption{\label{fig-console}The RStudio IDE has three key regions: type
+R code in the console pane on the left, look for plots in the output
+pane on the bottom right, and check for objects and data in the
+environment pane on the top right.}
+
+\end{figure}%
+
+The \textbf{console pane} is where you type R code, but it is also where
+R Studio will give you a log of things happening in the background when
+you run it, including errors. Normally, this is not where you will be
+typing code unless you want to quickly run a simple line of code. The
+bulk of your code will be typed in R scripts, which is a special type of
+file specifically made for storing much longer chunks of code.
+
+The \textbf{environment pane} is where you can access and preview
+objects. Objects are data structures that store things, from a simple
+vector of integer values (0, 1, 2, etc.) to large, complex datasets. The
+environment pane comes in handy for:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  checking the number of \textbf{observations} (rows) and
+  \textbf{variables} (columns) you have in a dataset, and
+\item
+  ensuring that the objects you created are actually made.
+\end{enumerate}
+
+The environment pane is almost never used to do comprehensive quality
+checks of your datasets, especially if they have observations or
+variables exceeding the hundreds (which is extremely common). You will
+use code to do quality checks, which I show later.
+
+Lastly, the \textbf{output pane} is where any \emph{visualized} data is
+spat out for you to see. You will not see numerical outputs here; those
+will show up in the console. The output pane is where you'll also see
+all of your files (in the `Files' tab), packages (in the `Packages'
+tab), and more.
+
+\section*{What About When We
+Collaborate?}\label{what-about-when-we-collaborate}
+\addcontentsline{toc}{section}{What About When We Collaborate?}
+
+\markright{What About When We Collaborate?}
+
+Unlike VS Code, which has a `Live Share' extension that allows multiple
+people to work on code together in real-time, we will need to use GitHub
+since R Studio does not have this feature. I will show you how to use
+GitHub in the next section.
+
+\bookmarksetup{startatroot}
+
+\chapter*{GitHub}\label{sec-github}
+\addcontentsline{toc}{chapter}{GitHub}
+
+\markboth{GitHub}{GitHub}
+
+\begin{center}
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{images/github.jpg}
+\end{center}
+
+GitHub is \emph{the} standard for sharing and publishing code. In fact,
+when someone says their digital product is ``open-source,'' this usually
+means that all their code and documentation is available on GitHub for
+people to access and manipulate if they wish. It is also used by
+researchers, developers, engineers, and code enthusiasts when they use a
+coding platform that doesn't have real-time collaboration (like R
+Studio). Using GitHub is free and easy to use.
+
+\section*{Repositories: Code Storage
+Banks}\label{repositories-code-storage-banks}
+\addcontentsline{toc}{section}{Repositories: Code Storage Banks}
+
+\markright{Repositories: Code Storage Banks}
+
+\textbf{Repositories}, as I just defined it, are storage banks for code,
+files, and each file's revision history. Most people call it ``repo''
+for short. As the owner of a repo, you can export, store, and revise
+files from your local computer for others to see. As the viewer, you can
+import files from a repo to your local computer for you to use.
+
+\subsection*{Making A Repo}\label{making-a-repo}
+\addcontentsline{toc}{subsection}{Making A Repo}
+
+You're free to skip this part, since we've already made one together. If
+you want to know what README and .gitignore are, I explain it here
+though.
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-note-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Click to expand text}, colback=white, arc=.35mm, toprule=.15mm]
+
+Making a repo is very easy. Simply go to the dashboard or ``Home'' on
+your account and click on the green button that says ``New'' at the top
+of your repo list:
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{images/github1.png}
+
+This will lead you to a new page where you can configure your repo:
+
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{images/github2.png}
+
+The ``Repository name'' and ``Description'' are self-explanatory. For
+research projects like ours where participant data is legally sensitive,
+you should always set the visibility to ``Private'' and add members as
+collaborators. ``README'' is a file that acts as the ``homepage'' for
+your repo. You can edit the file to style it however you want, and
+viewers will see it at the bottom if they want more information about
+your project. For our purposes, it's not necessary to have one, so I
+would just set it as ``Off.''
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{images/github3.png}
+
+}
+
+\caption{Example of a README from `Cleaning Biodiversity Data in R'}
+
+\end{figure}%
+
+``.gitignore'' is a list of files that you DON'T want to include in your
+repo. This is essential when you have sensitive data (like us) or
+extremely large datasets that will cause your repo to crash, neither of
+which we want to upload. You can also include files in .gitignore that
+are unnecessary to share, like the .Rproj file, to keep your repo nice
+and tidy. To add the ``do not share'' files in .gitignore, simply write
+the name of the file or the relative path of a folder (more on relative
+paths in the next section). For now, just set this to ``No .gitignore''
+since R studio will automatically make you one later.
+
+Lastly, I won't talk about licenses, since these are only relevant for
+commercial products. Just set this to ``No license.''
+
+Congrats! You just made a repo. The next step is to sync your computer
+to it.
+
+\end{tcolorbox}
+
+\subsection*{Syncing Your Repo To R
+Studio}\label{syncing-your-repo-to-r-studio}
+\addcontentsline{toc}{subsection}{Syncing Your Repo To R Studio}
+
+We've also gone over syncing the repo to R Studio together, but this is
+here if you need to run it back.
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-note-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Click to expand text}, colback=white, arc=.35mm, toprule=.15mm]
+
+To sync your repo to your computer, you must first sync your entire
+GitHub account to R Studio.
+
+On R Studio, go to ``Tools \textgreater{} Global Options\ldots{}'' From
+here, go to ``Git/SVN.'' Under SSH key, click ``Create SSH Key''
+
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{images/github4.png}
+
+After the ``Create SSH Key'' window pops up, do not touch anything. Just
+make sure that SSH key type is set to ``ED25519'' and press ``Create''.
+
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{images/github5.png}
+
+If you did everything correctly, you'll see a window that shows you a
+``randomart image'' at the bottom. Simply exit out of that window and
+click ``View public key.'' Copy the key (command + C) and navigate back
+to the GitHub website.
+
+On the GitHub website, click on your profile icon at the top right, then
+``Settings.'' Find ``SSH and GPG keys'' and click on the green button
+that says ``New SSH key.''
+
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{images/github6.png}
+
+After giving your key a title, paste the key into the box that says
+``Key'' and click the green ``Add SSH key'' button.
+
+You've pretty much completed syncing. Now, every time you want to sync a
+new repo to a new project on your computer, go to the terminal in your R
+Studio and follow these steps:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{git\ init}
+\item
+  \texttt{git\ config\ -\/-global\ user.email\ "your\ email"} (You must
+  use the same email that you used to register GitHub)
+\item
+  \texttt{git\ config\ -\/-global\ user.name\ "your\ name"} (This can be
+  anything, but keep in mind that this will show up as your username)
+\item
+  Create a README.md file in your project.
+\item
+  \texttt{git\ commit\ -m\ "first\ commit"}
+\item
+  \texttt{git\ branch\ -M\ main} (Puts you on the main branch of your
+  repo)
+\item
+  \texttt{git\ remote\ add\ origin\ "git\ url"} (This is the URL that's
+  given to you when you go to the webpage of your repo)
+\item
+  \texttt{git\ push\ -u\ origin\ main} (Pushes changes to GitHub)
+\end{enumerate}
+
+\end{tcolorbox}
+
+\subsection*{Commits: ``Declaring'' The
+Change}\label{commits-declaring-the-change}
+\addcontentsline{toc}{subsection}{Commits: ``Declaring'' The Change}
+
+Before you export something to your repo, you must first
+\textbf{commit}. You can think of commits as ``save points'' in your
+project's history. Commits are accompanied with a message to let other
+collaborators know what you're adding or changing in the repo. In the
+example picture below, the messages are in between the name of the file
+on the left and the time of the commit on the right:
+
+\begin{center}
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{images/github7.png}
+\end{center}
+
+Intuitively, this means that a collaborative workflow will involve some
+team member exporting code to the repo for other members to later
+import, manipulate as they need to, and export back to the repo. If you
+haven't guessed already, there are two conditions for this type of
+collaboration to work.
+
+First is that your code should be polished and correct. Obviously, you
+should not be exporting code to a repo that doesn't work. Otherwise,
+this will lead to massive headaches for other people
+
+First is that the code \emph{has} to be reproducible: I should be able
+to import your code and run it without errors.
+
+\part{Pilot Test}
+
+For a small pilot test like ours that involves refining a scale, it is
+often standard practice to do a \textbf{cognitive interview} (also
+called a Think-aloud cognitive debrief). Cognitive interviewing is when
+you administer survey questions to your population(/s) of interest and
+then ask participants to verbalize the mental process entailed in
+providing their responses.
+
+Generally, cognitive interviews allow for questions to be modified,
+clarified, or augmented to fit the objectives of the study. This
+approach helps us as researchers to determine if our scale is measuring
+what it's supposed to measure all while the participants and future
+users are understanding the questions as we intended to design. This
+does not necessarily mean that the sample HAS to be within the study
+population. The sample can be outside of the study population too.
+Either way, the main objective is to ``clean'' our survey before it's
+finalized.
+
+Whether the sample is outside the study population or a subset of it
+doesn't matter as long as a few key criteria are met:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The sample should capture a range of demographics you anticipate
+  studying, and
+\item
+  You have a sample size large enough where you can do at least 5-15
+  interviews in two or three rounds, or at least until a few new
+  insights emerge with each successive round.
+\end{enumerate}
+
+Some advantages of using cognitive interviews are that:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\tightlist
+\item
+  it ensures questions are producing the intended data
+\item
+  questions that are confusing to participants are identified and
+  improved for clarity
+\item
+  problematic questions or questions that are difficult to answer are
+  identified
+\item
+  it ensures response options are appropriate and adequate
+\item
+  it reveals the thought process of participants on each item, and
+\item
+  it can indicate problematic question order.
+\end{enumerate}
+
+Since we're working with 19 items (which in the social sciences is
+considered quite a large amount) in a short amount of time, we have to
+take some extra steps to ensure that our survey is \emph{polished}
+before we administer it to the study population. This entails some
+statistical analyses that, without the proper understanding of their
+mathematical and theoretical backgrounds, can be quite confusing to do.
+First, let's talk about statistical power and what that actually is.
+
+\chapter{Statistical Power}\label{sec-statistical-power}
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/microscope.jpg}}
+
+}
+
+\caption{\label{fig-microscope}A common analogy for statistical power is
+that it acts as a microscope. But why? More info at the bottom.}
+
+\end{figure}%
+
+Statistical power is based entirely on hypothesis testing. Put it
+simply, power is how good your hypothesis test is at rejecting Type II
+errors. Don't know or remember the types of errors in hypothesis
+testing? Read the hypothesis testing section at the bottom, but if you
+do know, then feel free to skip to Section~\ref{sec-power}.
+
+\section{Hypothesis Testing}\label{hypothesis-testing}
+
+Whenever we're presented with a question that has a definite yes or no
+answer, like whether a job training program increases average worker
+productivity, then one of the only ways we can infer this is by doing a
+hypothesis test.
+
+Let's look at Donald Trump's claims that the national elections were
+rigged as a case study, and to show you why his ragebaiting may not be
+as senile as it appears. Trump reports to have received 42\% of the
+popular vote, while Joe Biden received 52\%. Let's just say that this
+is, in fact, the actual percentages but neither Trump nor Biden
+knows\ldots{} just us.
+
+Trump is convinced that more people must have voted for him, so he sends
+out a team to investigate whether the election was rigged. Knowing
+something about statistics, Trump requests the team to randomly sample
+100 voters to record whether or not each person voted for him. Suppose
+that, for the sample collected, 53 people voted for Trump. The sample
+estimate of 53\% clearly exceeds the reported population value of 42\%.
+So then, should Trump conclude that the election was indeed a fraud and
+incite another capitol riot?
+
+Obviously, we can't be certain just from the sample estimate alone. Even
+if only 42\% of the population voted for Trump, it is possible that, in
+a sample of 100, we observe 53 people who did vote for Trump. The
+question now becomes: How \emph{strong} is the sample evidence against
+the officially reported percentage of 42\%?
+
+Lo and behold the hypothesis test. Let \(\theta\) denote the true
+percentage of the American population that voted for Trump. The
+hypothesis that the reported results are accurate can be written as:
+
+\[
+\text{H}_0: \theta = 0.42
+\]
+
+This is called the \textbf{null hypothesis}. It is standard practice to
+write the null as \(\text{H}_0\), so make that your standard. The null
+hypothesis is kind of like the criminal justice system: just as a
+criminal is presumed innocent until proven guilty, the null hypothesis
+is presumed to be true until the data strongly suggest otherwise. Trump
+must have strong evidence to win a recount.
+
+On the other hand, the \textbf{alternative hypothesis} is that the true
+proportion voting for Trump in the election is greater than 0.42:
+
+\[
+\text{H}_1: \theta > 0.42
+\]
+
+So to conclude that \(\text{H}_0\) is false and that \(\text{H}_1\) is
+true, there must be evidence beyond a reasonable doubt against \(H_0\).
+So, out of 100 votes, how many more need to go to Trump before we think
+that the evidence is strongly against \(H_0\)? You, along with most
+people, would probably agree that 43 votes out of 100 is not enough to
+overturn the original election results; with a sample size that small,
+43 is certainly possible. Likewise, it's not like all 100 people voting
+for Trump is the only strong evidence to reject the null. So, where's
+the Goldilock's zone for ``beyond a reasonable doubt?''
+
+Researchers not knowing this Goldilock's zone is exactly why so many
+papers lose their publications. There are two mistakes that arise from
+hypothesis testing. First is \textbf{Type I error}: you reject the null
+hypothesis when it's actually true. In our election example, if the team
+rejects \(\text{H}_0\) when the true proportion of people voting for
+Trump is in fact 0.42, then they made a Type I error. Second is
+\textbf{Type II error}: you fail to reject the null hypothesis when it's
+actually false. If the team concludes that more than 42\% of Americans
+voted for Trump when they actually didn't, they just committed a Type II
+error.
+
+\begin{table}
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l|cc}
+\toprule
+ & \multicolumn{2}{c}{{\textbf{Reality}}} \\ 
+\cmidrule(lr){2-3}
+Measured or Perceived & True & False \\ 
+\midrule\addlinespace[2.5pt]
+True & {\bfseries \cellcolor[HTML]{8DB369}{Correct}} & {\bfseries \textcolor[HTML]{FF0000}{Type 1 error (False Positive)}} \\ 
+False & {\bfseries \textcolor[HTML]{FF0000}{Type 2 error (False Negative)}} & {\bfseries \cellcolor[HTML]{8DB369}{Correct}} \\ 
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In almost all cases, it's impossible to know with certainty whether an
+error was committed. But, what we can do to control the damage is
+calculate the \emph{probability} of making either types of error. This
+is where \textbf{significance levels} come in, which is essentially just
+the probability of a Type I error. It's typically denoted as alpha
+(\(\alpha\)). In math terms, it looks like this:
+
+\[
+\alpha = P(\text{Reject H}_0|\text{H}_0)
+\]
+
+If you remember conditional probability, this reads: ``The probability
+of a Type I error is the probability of rejecting \(\text{H}_0\) given
+that \(\text{H}_0\) is true.''
+
+But, we have to at least specify what \(\alpha\) is. Usually it's
+\(\alpha = 0.05\), which means that if the same test were done an
+infinite amount of times, then researchers will falsely reject the null
+5\% of the time. I can safely bet, then, that them rejecting the null is
+in good faith.
+
+Now, how do we reject Type II errors? This is where statistical power
+comes in.
+
+\section{Statistical Power}\label{sec-power}
+
+\textbf{Statistical power} is defined as the ability of a hypothesis
+test to detect the true positive. Remember that, in our election
+example, the true positive was represented as \(\theta\). Therefore,
+power can be written as:
+
+\[
+\pi(\theta) = P(\text{Reject H}_0|\theta) = 1 - P(\text{Type II}|\theta)
+\]
+
+Most of the time, you'll see power written as \(1-\beta\), where
+\(\beta\) is the probability of a Type II error
+{[}\(P(\text{Type II}|\theta)\){]}. I just wrote it out for you to
+understand the mathematical logic.
+
+Basically, power is just 1 minus the probability of a Type II error. Put
+it another way, power is the ``sensitivity'' of our hypothesis test.
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{The Microscope Analogy}, colback=white, arc=.35mm, toprule=.15mm]
+
+There are many ways to adjust a microscope to get a clearer view of tiny
+objects, like turning coarse and fine adjustment knobs to get a sharper
+image or increasing the magnification of the lens to zoom in on tinier
+objects.
+
+Just as how doing these on a microscope let you distinguish between
+bacteria and random debris, higher statistical power increases your
+ability to see true, hidden effects that would otherwise be missed by
+Type I and Type II errors. The more power, the more accurate our
+analysis is.
+
+\end{tcolorbox}
+
+In a perfect world, we would want our power to be 1, meaning that our
+hypothesis test is right 100\% of the time. But, since we will never
+know the Goldilock's zone, this is impossible. Given the parameters of a
+randomized experiment, how can we tell how powerful our test is?
+
+\section{Power Analysis}\label{power-analysis}
+
+There are three factors in a study that affect the power of your
+hypothesis tests:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The test itself and the statistical significance you assign it
+  (\(\alpha = 0.05, 0.10, etc.\))
+\item
+  The magnitude of the effect of interest, aka the strength of the
+  relationship between the exposure/treatment and the dependent
+  variables
+\item
+  The size and variability of the sample used to measure that effect
+\end{enumerate}
+
+How these factors influence statistical power is beyond the scope of
+what you need to learn (if you're curious, though, more info
+\href{https://online.stat.psu.edu/stat415/book/export/html/845}{here}).
+There's also
+\href{https://cran.r-project.org/web/packages/pwrss/vignettes/examples.html\#1_Generic}{a
+variety of tests} you can do, each with their own strengths and
+weaknesses depending on the nature of your study.
+
+But, a good rule of thumb to know is that: the bigger and more diverse
+your sample, the closer the sample is to representing the true
+population, and the more power your test has. Likewise, the bigger the
+effect size (how much an exposure affects the dependent variable), the
+more power. How does a bigger effect size lead to more power? Consider a
+study where you want to test a new studying method in a group of high
+school students. If you expect the new studying method to boost
+students' test scores by only 1 point, then no hypothesis test will have
+the power to distinguish whether an observed 1-point increase is purely
+by chance or because of your studying method. On the other hand, if you
+expect the new studying method to boost students' test scores by 20
+points, then your test will have much more power to tell you that a
+participant scoring 20 more points is not just some random fluke.
+
+A power analysis can be done either before or after your study. These
+are called \emph{A priori} and \emph{Post hoc} power analyses,
+respectively. \emph{A priori} power analyses are done to see what sample
+size you need to have sufficient power for your study. \emph{Post hoc}
+power analyses are done to see what the power of your study is given the
+obtained sample size and effect size (assuming the observed effect size
+in a study equals the true effect size in a population). A lot of
+statisticians agree that it's usually pointless to do a \emph{Post hoc}
+power analysis. If a result was statistically significant (\(p < 0.5\)),
+then obviously your power is going to be high, and vice versa. But, I
+still think that it provides good insight, since you are essentially
+calculating how much you can \emph{trust} your data and the results of
+all future tests. For our pilot test, we will be doing a combination of
+both \emph{a priori} and \emph{post hoc} power analyses.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Types of Power Analyses}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+When
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Why
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+When
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Why
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\emph{A priori} (``before the fact'') & Before the study & To calculate
+the sample size that will give you adequate power (0.80) \\
+\emph{Post hoc} (``after the fact'') & After the study & To see how much
+power your study had after data collection \\
+\end{longtable}
+
+For almost all studies, the gold standard is to have a power of at least
+0.80. In other words, your test has a 20\% chance of committing a Type
+II error, which seems very high when you want your study results to be
+as accurate as possible. Again, the reason why 0.80 is the gold standard
+is beyond the scope of what you need to learn. But generally speaking,
+power increases logarithmically with sample size. In other words, for
+every 0.01 increase after 0.80, you need an exponentially larger sample
+size, which can be costly. Because of this, statisticians established
+that 0.80 is ``good enough,'' though many researchers are now raising
+the bar, especially for genomics and large-scale clinical trials where
+having accurate results is much more high-stakes.
+
+Like I said before, there are a lot of hypothesis tests, each having
+their ways of measuring power. For the purposes of our pilot test, we
+will be focusing on just one method: the correlation test.
+
+\subsection{\texorpdfstring{Pilot Test: \emph{A Priori} Power
+Analysis}{Pilot Test: A Priori Power Analysis}}\label{pilot-test-a-priori-power-analysis}
+
+Before we begin the pilot test, it is helpful to know what we can expect
+from our statistical analyses given the size of our sample and its
+characteristics. This is especially the case when we consider the
+limitations of what we can get out of our preliminary study. First of
+all, our sample size is very small (\(n = 15\)), so while we already
+know that our study is, inevitably, going to be underpowered, it is
+helpful to know exactly how much power we have and how cautious we need
+to be about making our conclusions. Second, while it's perfectly fine to
+recruit our peers, there is an inherent ``friendship'' bias that comes
+with this. Unless you have a separate personality for each friend you
+have, then your friend group is probably going to be very like-minded
+and respond similarly or identically in the survey. This will make the
+standard deviation \emph{much} smaller than what it actually is in the
+true population. Summing these factors together, we will have to 1.)
+acknowledge that our study results will give very misleading estimates,
+2.) understand that we may make revisions to the survey that may
+actually be unnecessary, and 3.) be very flexible with how we interpret
+the data. Nevertheless, it's better making an educated guess with our
+analysis than blindly changing the survey without it.
+
+In our pilot test design, the goal of calculating item-to-item
+correlations and total-item correlations is to find and eliminate items
+that are collinear (aka duplicates).
+
+\begin{tcolorbox}[enhanced jigsaw, left=2mm, opacitybacktitle=0.6, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, breakable, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white, titlerule=0mm, rightrule=.15mm, bottomtitle=1mm, opacityback=0, toptitle=1mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip}, colback=white, arc=.35mm, toprule=.15mm]
+
+In our study, just think of collinearity as ``statements in the Likert
+scale that communicate the same, exact thing.''
+
+``I like apples'' and ``I enjoy eating apples'' are collinear
+statements. Participants will respond the exact same way, which can
+actually break our calculations in the main study. I say ``break our
+calculations'' because collinearity is another way of saying perfect
+correlations, which will lead to HUGE standard errors. All of our data
+will come back as being statistically insignificant, even though that
+might not be the case in the real world.
+
+\end{tcolorbox}
+
+Notice that we're mainly trying to find correlations here. The
+correlation of our items directly measures the effect size of linguistic
+indifference, since we're quantifying the strength and direction of the
+relationship between linguistic indifference and how participants
+respond. This is why our power analysis, both \emph{a priori} and
+\emph{post hoc}, will involve the correlation test. We want to know: how
+likely does the \emph{observed} correlation coefficient from the study
+reflect the \emph{true} correlation coefficient of the real world, given
+our sample size \(n = 15\)?
+
+You might be wondering how we measure this before we even get the
+observed correlation coefficient. We can get around this by setting a
+baseline correlation, say Pearson's \(r = 0.4\), which is considered a
+\textbf{moderate} association. If we set the baseline too \emph{low},
+like \(r = 0.2\), then we will get higher power, but our interpretations
+will be meaningless since we wouldn't know whether an observed
+correlation is actually because of linguistic indifference or chance. On
+the other hand, if we set the baseline too \emph{high}, like
+\(r = 0.8\), then we will still get higher power since our effect size
+is so high, but we don't know if the effect size is actually that large.
+With this, the question now becomes: how likely does the observed
+correlation coefficient reflect the true one given that there is a
+correlation at all?
+
+Okay, so we established the mathematical framework of the \emph{a
+priori} power analysis. Now for some R code. We will use the
+\texttt{pwr} package for this part.
+
+\subsubsection{\texorpdfstring{Working with the \texttt{pwr}
+package}{Working with the pwr package}}\label{working-with-the-pwr-package}
+
+You can install the package using this single line of code either in
+your console or in your R script:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"pwr"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Once you load the package using the \texttt{library()} function, it is
+actually pretty simple to run a power analysis. First, you must call an
+object to calculate power based on your baseline correlation
+(\(r = 0.4\)):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{current\_r }\OtherTok{\textless{}{-}} \FloatTok{0.4} \CommentTok{\# The baseline correlation (r = 0.4)}
+\NormalTok{current\_n }\OtherTok{\textless{}{-}} \DecValTok{15} \CommentTok{\# The sample size (n = 15)}
+\end{Highlighting}
+\end{Shaded}
+
+Here, I create an object called \texttt{current\_r} for the baseline
+correlation. Obviously, you call the object whatever you like. I also
+include another object called \texttt{current\_n} for the sample size
+(\(n = 15\)).
+
+To run the power analysis just takes one line of code, which uses
+\texttt{pwr.r.test()} (`r' for correlation coefficient) in the
+\texttt{pwr} package:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{current\_pwr }\OtherTok{\textless{}{-}} \FunctionTok{pwr.r.test}\NormalTok{(}\AttributeTok{n =}\NormalTok{ current\_n, }\AttributeTok{r =}\NormalTok{ current\_r, }\AttributeTok{sig.level =} \FloatTok{0.05}\NormalTok{)}\SpecialCharTok{$}\NormalTok{power}
+\end{Highlighting}
+\end{Shaded}
+
+Here, I set the significance level (\(\alpha\)) to the standard
+``0.05.'' \(\alpha\) can actually be larger than 0.05 for our pilot
+test, given that it's only a ``quality control'' and there's no major
+consequences of falsely rejecting the null hypothesis. But, we will just
+keep it at the gold standard. Also, notice the \texttt{\$power} at the
+end. We ``append,'' or add this to the end of our function, because not
+doing so leads to an output that shows us our sample size
+(\texttt{current\_n}), baseline correlation (\texttt{current\_r}),
+significance level, power, and whether the test was two-sided or
+one-sided. We're only interested in the power, though, so we append
+\$power to tell R: ``only show the final power value and ignore
+everything else.''
+
+What do we get by running this?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(current\_pwr)}
+\CommentTok{\#\textgreater{} [1] 0.326}
+\end{Highlighting}
+\end{Shaded}
+
+Based on a sample size of 15 and an estimated effect size of 0.40, we
+get a power of 0.326. In plain English, the probability that we commit a
+Type II error is \(1 - 0.326 = 0.674\) or 67.4\%. Basically, we're in
+the trenches\ldots{} but that doesn't mean that our data analysis won't
+be valuable. We'll at least correctly interpret the data 33\% of the
+time, which is better than 0\%.
+
+So, what about \emph{after} we obtain our sample and collect our data?
+
+\subsection{\texorpdfstring{Pilot Test: \emph{Post Hoc} Power
+Analysis}{Pilot Test: Post Hoc Power Analysis}}\label{pilot-test-post-hoc-power-analysis}
+
+Our approach to measure power changes after we have actual data to work
+with compared to ``guesstimating'' before the pilot test. Before, we
+used a baseline correlation in our power analysis as a theoretical
+comparison to the true correlation. Now, the goal of the power analysis
+shifts to how \emph{well} we can trust the actual correlation we got
+from participant data.
+
+To achieve this goal, the first step is comparing the sample
+distribution of linguistic indifference to the population distribution
+of linguistic indifference. We're doing this to see and, hopefully,
+prove that the linguistic indifference we observed isn't just random
+noise. We would see that linguistic indifference exists if the sample
+distribution is similar to the population distribution:
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/distribution.png}}
+
+}
+
+\caption{\label{fig-ex-dist}Something like this, where the red is the
+sample distribution and the gray is the population distribution. Notice
+how the mean (where the peak is on the x-axis) is the same.}
+
+\end{figure}%
+
+There's just one problem: there \emph{isn't} a known population
+distribution for linguistic indifference since we're the first people
+measuring it! So, how do we compare? There is, you guessed it, another
+workaround to this. If you don't know what the \textbf{Central Limit
+Theorem (CLT)} is, it states that the distribution of a sample
+approaches a normal, ``bell curve'' distribution as the sample size
+becomes larger, regardless of the population's original distribution
+shape. We can do a simple thought experiment, then. If we got all
+American college students to take our survey, regardless of whether the
+items actually reflected linguistic indifference or not, you will see
+that the frequency of people choosing the midpoint of our 6-point scale
+(3 = slightly disagree or 4 = slightly agree) is largest compared to
+``extreme'' answers (1 = strongly disagree or 6 - strongly agree) since
+people are less likely to feel that strongly about our statements. Don't
+believe me? You can even simulate this
+\href{https://onlinestatbook.com/stat_sim/sampling_dist/}{here}.
+
+So we established that the midpoint of the 6-point scale (which is 3.5)
+is the theoretical population mean for each item. Taking the midpoint
+and multiplying it by the 19 items on the survey gives us the total,
+true population mean (\(3.5 \times 19 = 66.5\)). In words, this is the
+assumed, total score on the Likert scale for the population. Now what
+about the standard deviation? CLT would predict that the standard
+deviation (\(\sigma\)) is 1 for normal distributions. But, we need to be
+more careful with our assumptions. While it's true that our theoretical
+student population is more likely to pick towards the midpoint of our
+scale, assuming that our standard deviation is 1 means that almost 100\%
+of students score between 63.5 and 69.5 points in total, which is too
+small of a margin for us to likely see for something as complex as
+linguistic indifference. On the other hand, it is much more probable if
+\(\sigma = 10\), since the student population is diverse with various
+opinions. This also equates to our ``normal'' spread of students scoring
+between 36.5 and 96.5 total points, which is a much bigger range that
+we'd expect to see.
+
+We successfully concluded that the true, population mean is 66.5 points
+(\(\mu = 66.5\) and the standard deviation is 10 points
+(\(\sigma = 10\)). Let's start comparing. Note that, for this
+demonstration, I am going to create \emph{simulated} pilot data based on
+reasonable expectations of what our sample data might look like in the
+real world. I will show all of my code if you want to reproduce this. We
+will use the \texttt{ggplot2}, \texttt{dplyr}, and \texttt{Rmisc}
+packages for this part.
+
+\subsubsection{\texorpdfstring{Working with \texttt{ggplot2},
+\texttt{dplyr}, and
+\texttt{Rmisc}}{Working with ggplot2, dplyr, and Rmisc}}\label{working-with-ggplot2-dplyr-and-rmisc}
+
+You can install the packages just like you installed the \texttt{pwr}
+package, but there's an easier way to do this if you have multiple
+packages you want to install. \texttt{pacman} is a package that makes it
+easier to install and load packages all at once. Every time you need
+another package, just include it in the list of packages you already
+have in \texttt{p\_load()} and run.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{require}\NormalTok{(}\StringTok{"pacman"}\NormalTok{)) }\FunctionTok{install.packages}\NormalTok{(}\StringTok{"pacman"}\NormalTok{)}
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(ggplot2, dplyr, Rmisc)}
+\end{Highlighting}
+\end{Shaded}
+
+Once you load the packages, you must establish the theoretical
+parameters that we talked about earlier:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mu\_pop }\OtherTok{\textless{}{-}} \FloatTok{66.5} \CommentTok{\# The population mean (mu = 66.5)}
+\NormalTok{sd\_pop }\OtherTok{\textless{}{-}} \DecValTok{10} \CommentTok{\# The population standard deviation (sigma = 10)}
+\end{Highlighting}
+\end{Shaded}
+
+For the next step, I'll be simulating pilot data using the
+\texttt{set.seed()} function. Any integer that you put in it will
+generate a set of data corresponding to that integer. For example, if
+the data for seed 165 generated the vector {[}1,2,3{]}, it will always
+generate that same vector for anyone using that seed. This is to ensure
+that if other people wanted to reproduce your code, they will have the
+same data set. Note that the data generated by each seed is
+pseudo-random, so R experts that create how-to guides don't pick a
+particular seed for any specific reason. It's merely for demonstration
+purposes. We'll use seed 42 for this example.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+\NormalTok{pilot\_scores }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{15}\NormalTok{, }\AttributeTok{mean =} \DecValTok{74}\NormalTok{, }\AttributeTok{sd =} \DecValTok{8}\NormalTok{)}
+\CommentTok{\# Replace this with your vector of 15 total scores}
+\CommentTok{\# Example: pilot\_scores \textless{}{-} c(72, 68, 80, ...)}
+\end{Highlighting}
+\end{Shaded}
+
+Here, the \texttt{rnorm()} function is used to generate a vector of
+random numbers that follow a normal distribution. The first number is
+the number of observations, which is 15 for the sample size in our case.
+The second number is the mean, which I expect is 74 in our sample but it
+can be very different in the real world. The third number is the
+standard deviation, which I'll assume is 8 for our sample. Once you have
+actual data, though, you won't use the code above and just create a
+vector of the total scores:
+
+Next, we must perform a t-test. This is to confirm that we can assume
+that the sample we drew was from our population of interest, as long as
+the p-value is greater than 0.05. Don't worry about printing the
+calculation afterwards. We can visualize this on our plot later. In our
+demonstration, I will be ``pasting'' the results of the t-test into the
+subtitle.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Compare the pilot mean to the theoretical 66.5}
+\NormalTok{t\_result }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(pilot\_scores, }\AttributeTok{mu =}\NormalTok{ mu\_pop)}
+\NormalTok{d\_value }\OtherTok{\textless{}{-}}\NormalTok{ (}\FunctionTok{mean}\NormalTok{(pilot\_scores) }\SpecialCharTok{{-}}\NormalTok{ mu\_pop) }\SpecialCharTok{/}\NormalTok{ sd\_pop }\CommentTok{\# Cohen\textquotesingle{}s d}
+
+\CommentTok{\# Create the subtitle for our plot that contains our calculations}
+\NormalTok{subtitle\_text }\OtherTok{\textless{}{-}} \FunctionTok{paste0}\NormalTok{(}\StringTok{"t: "}\NormalTok{, }\FunctionTok{round}\NormalTok{(t\_result}\SpecialCharTok{$}\NormalTok{statistic, }\DecValTok{2}\NormalTok{), }\CommentTok{\# 2 = round to the hundredths digit}
+                        \StringTok{", df: "}\NormalTok{, t\_result}\SpecialCharTok{$}\NormalTok{parameter,}
+                        \StringTok{", p{-}value: "}\NormalTok{, }\FunctionTok{round}\NormalTok{(t\_result}\SpecialCharTok{$}\NormalTok{p.value, }\DecValTok{4}\NormalTok{), }\CommentTok{\# 4 = round to the ten{-}thousandths digit}
+                        \StringTok{", Cohen\textquotesingle{}s d: "}\NormalTok{, }\FunctionTok{round}\NormalTok{(d\_value, }\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+You may have noticed that we're calculating what's called Cohen's \(d\).
+\textbf{Cohen's \(d\)} is a measure of effect size, similar to Pearson's
+\(r\). But, it's different in that it is the standardized difference
+between two means. In other words, while a p-value tells you if a result
+is statistically significant, Cohen's \(d\) tells you how large or
+meaningful that difference actually is in practical terms. In our case,
+we're measuring this to see how big the difference is between the sample
+mean and the population mean. As the difference increases, Cohen's \(d\)
+increases, which means that linguistic indifference is more likely to
+exist in our sample! Notice, also, how our calculation for this value
+matches the formula of Cohen's \(d\):
+
+\[
+d = \frac{\overline{x} - \mu}{\sigma}
+\]
+
+where \(d\) is Cohen's \(d\), \(\overline{x}\) is the sample mean,
+\(\mu\) is the population mean, and \(\sigma\) is the standard
+deviation.
+
+Next, similar to how you need a spreadsheet for Excel to visualize your
+data, you need to make a spreadsheet in R. In technical terms, this
+spreadsheet is called a \textbf{data frame}. We'll be making one for the
+population curve:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Create the data frame for the population curve}
+\NormalTok{x\_range }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{30}\NormalTok{, }\DecValTok{100}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\NormalTok{pop\_density }\OtherTok{\textless{}{-}} \FunctionTok{dnorm}\NormalTok{(x\_range, }\AttributeTok{mean =}\NormalTok{ mu\_pop, }\AttributeTok{sd =}\NormalTok{ sd\_pop)}
+\NormalTok{pop\_df }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x\_range, }\AttributeTok{y =}\NormalTok{ pop\_density)}
+\end{Highlighting}
+\end{Shaded}
+
+Let's go over what functions I used here. \texttt{seq()} creates a
+regular vector of numbers based on a starting point, an ending point,
+and an interval. This serves as our x-axis for the plot. So, if I were
+to translate what I did in words, it's basically ``\emph{create 200
+evenly spaced numbers between 30 and 100}.
+
+\texttt{dnorm()} calculates the \emph{height} of the normal distribution
+curve at any given point, which in our case is 66.5 for the population
+mean. Lastly, \texttt{data.frame()} is the function you need to make an
+R spreadsheet.
+
+Now, we can finally visualize the plot:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Generate the plot}
+\FunctionTok{ggplot}\NormalTok{() }\SpecialCharTok{+}
+  \CommentTok{\# Draw the population curve (dashed line)}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{data =}\NormalTok{ pop\_df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x, }\AttributeTok{y =}\NormalTok{ y), }\AttributeTok{color =} \StringTok{"grey50"}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Draw the pilot sample curve (solid line)}
+  \FunctionTok{geom\_density}\NormalTok{(}\AttributeTok{data =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pilot\_scores), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x), }\AttributeTok{color =} \StringTok{"\#E07A5F"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Add the mean point and confidence interval (CI) bar for our pilot sample (the horizontal bar in our image)}
+  \FunctionTok{stat\_summary}\NormalTok{(}\AttributeTok{data =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pilot\_scores, }\AttributeTok{y =} \FloatTok{0.045}\NormalTok{), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x, }\AttributeTok{y =}\NormalTok{ y), }\AttributeTok{fun.data =}\NormalTok{ mean\_cl\_normal, }\AttributeTok{geom =} \StringTok{"errorbarh"}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#E07A5F"}\NormalTok{, }\AttributeTok{height =} \FloatTok{0.002}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{stat\_summary}\NormalTok{(}\AttributeTok{data =} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pilot\_scores, }\AttributeTok{y =} \FloatTok{0.045}\NormalTok{), }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x, }\AttributeTok{y =}\NormalTok{ y), }\AttributeTok{fun =}\NormalTok{ mean, }\AttributeTok{geom =} \StringTok{"point"}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#E07A5F"}\NormalTok{, }\AttributeTok{size =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Add the mean point for the population (acts as a static reference)}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"point"}\NormalTok{, }\AttributeTok{x =}\NormalTok{ mu\_pop, }\AttributeTok{y =} \FloatTok{0.045}\NormalTok{, }\AttributeTok{color =} \StringTok{"grey50"}\NormalTok{, }\AttributeTok{size =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Final formatting}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Pilot Sample vs. Theoretical Population"}\NormalTok{,}
+    \AttributeTok{subtitle =}\NormalTok{ subtitle\_text,}
+    \AttributeTok{y =} \StringTok{"Probability (Density)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Linguistic Indifference Score (Total Sum)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{power_files/figure-pdf/unnamed-chunk-13-1.pdf}
+\end{center}
+
+I won't get into the details of how I made this since I'd be writing a
+whole essay, so refer to this
+\href{https://posit.co/wp-content/uploads/2022/10/data-visualization-1.pdf}{cheat
+sheet} if you want to know how.
+
+Doing a quick analysis would show that our simulated sample distribution
+of linguistic indifference is different from the population distribution
+of linguistic indifference. Besides, the fact that the sample
+distribution (in orange) There are a few key features of the
+visualization that tell us why. First, let's look at the t-statistic,
+shown as ``t'' in the subtitle. The \textbf{t-statistic} is a measure of
+how many units of standard error the sample mean is from the population
+mean. In plain English, this tells us the ratio of the ``signal'' to the
+``noise'' in our data. It is often calculated in hypothesis testing to
+tell researchers how far their data is from the null hypothesis, with a
+greater t-statistic suggesting that there's a greater probability of
+rejecting the null hypothesis.
+
+\part{Item Reduction}
+
+Normally, after a scale is administered to a random sample and
+participant responses are collected, researchers analyze the data to
+ensure that there are no redundant items in the scale while maintaining
+its internal consistency and validity.
+
+Recall that \textbf{internal consistency} is defined as the degree to
+which the set of items in the scale co-vary, relative to their sum
+score. In other words, we're asking ourselves: do all items in the scale
+yield similar, consistent answers? More information about internal
+consistency here.
+
+Also recall that \textbf{validity} is the degree of relevance that the
+items in a scale have to your topic or construct of interest. For
+example, if you want to create and validate a scale that measures
+depression, you wouldn't want to include items that ask about envy. The
+term ``validity'' on its own is extremely vague since there's many
+different types (e.g., predictive validity, concurrent validity,
+convergent validity, etc.), but it's often necessary to measure for all
+of them so that your scale is as robust as possible. More information
+about validity here.
+
+Identifying and subsequently modifying or deleting items that aren't or
+the least related to your study topic is usually the first step in
+making sure that your scale is valid and internally consistent. It is
+almost impossible for researchers to design the ``perfect'' scale on the
+first try. In many cases, then, they will develop a lot of questions
+that are perceived to be relevant and functional then administer them to
+a representative sample to determine if there are any necessary changes.
+This process is often referred to as \textbf{item reduction analysis}.
+
+To understand the theoretical basis of this, let's turn our attention in
+the next section to two theories: Classical Test Theory (CTT) and Item
+Response Theory (IRT).
+
+\chapter{Classical Test Theory \& Item Response
+Theory}\label{classical-test-theory-item-response-theory}
+
+\section{Classical Test Theory (CTT)}\label{classical-test-theory-ctt}
+
+\bookmarksetup{startatroot}
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\markboth{References}{References}
+
+\phantomsection\label{refs}
+
+
+
+
+\end{document}

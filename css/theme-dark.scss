@@ -1,0 +1,31 @@
+/*-- scss:defaults --*/
+// Base document colors
+$body-bg: #181818;
+$body-color: white;
+$link-color: #75AADB;
+
+// Code blocks
+$code-block-bg-alpha: -.8;
+
+// Fix for inline code visibility
+$code-color: #ff79c6;          // Change the text color (e.g., bright pink or light blue)
+$code-bg: #2b2b2b;             // Give it a slightly lighter background than the body
+$code-bg-alpha: 1;
+
+/*-- scss:rules --*/
+
+// Force the R output text to be visible
+#quarto-content .cell-output-stdout pre code,
+#quarto-content .cell-output-stdout pre,
+.roman-numeric-output, // sometimes used in specific templates
+pre.code-output {
+  color: #f8f8f2 !important; 
+  -webkit-text-fill-color: #f8f8f2 !important; /* Some browsers need this for code */
+  opacity: 1 !important;
+}
+
+// Ensure the inline code "pills" have a bright font
+code:not(pre code) {
+  color: #ff79c6 !important;
+  background-color: #2b2b2b !important;
+}

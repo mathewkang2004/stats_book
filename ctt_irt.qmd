@@ -1,0 +1,12 @@
+# Classical Test Theory & Item Response Theory
+
+```{r}
+#| echo: false
+source("_common.R")
+```
+
+
+
+## Classical Test Theory (CTT)
+
+

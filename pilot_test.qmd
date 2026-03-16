@@ -1,0 +1,21 @@
+# Pilot Test {#sec-pilot-test-intro .unnumbered}
+
+For a small pilot test like ours that involves refining a scale, it is often standard practice to do a **cognitive interview** (also called a Think-aloud cognitive debrief). Cognitive interviewing is when you administer survey questions to your population(/s) of interest and then ask participants to verbalize the mental process entailed in providing their responses.
+
+Generally, cognitive interviews allow for questions to be modified, clarified, or augmented to fit the objectives of the study. This approach helps us as researchers to determine if our scale is measuring what it's supposed to measure all while the participants and future users are understanding the questions as we intended to design. This does not necessarily mean that the sample HAS to be within the study population. The sample can be outside of the study population too. Either way, the main objective is to "clean" our survey before it's finalized.
+
+Whether the sample is outside the study population or a subset of it doesn't matter as long as a few key criteria are met:
+
+1. The sample should capture a range of demographics you anticipate studying, and
+2. You have a sample size large enough where you can do at least 5-15 interviews in two or three rounds, or at least until a few new insights emerge with each successive round.
+
+Some advantages of using cognitive interviews are that:
+
+a) it ensures questions are producing the intended data
+b) questions that are confusing to participants are identified and improved for clarity
+c) problematic questions or questions that are difficult to answer are identified
+d) it ensures response options are appropriate and adequate
+e) it reveals the thought process of participants on each item, and
+f) it can indicate problematic question order.
+
+Since we're working with 19 items (which in the social sciences is considered quite a large amount) in a short amount of time, we have to take some extra steps to ensure that our survey is *polished* before we administer it to the study population. This entails some statistical analyses that, without the proper understanding of their mathematical and theoretical backgrounds, can be quite confusing to do. First, let's talk about statistical power and what that actually is.

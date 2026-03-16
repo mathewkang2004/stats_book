@@ -1,0 +1,12 @@
+# Item Reduction {#sec-item-reduction-intro .unnumbered}
+
+Normally, after a scale is administered to a random sample and participant responses are collected, researchers analyze the data to ensure that there are no redundant items in the scale while maintaining its internal consistency and validity.
+
+Recall that **internal consistency** is defined as the degree to which the set of items in the scale co-vary, relative to their sum score. In other words, we're asking ourselves: do all items in the scale yield similar, consistent answers? More information about internal consistency here.
+
+Also recall that **validity** is the degree of relevance that the items in a scale have to your topic or construct of interest. For example, if you want to create and validate a scale that measures depression, you wouldn't want to include items that ask about envy. The term "validity" on its own is extremely vague since there's many different types (e.g., predictive validity, concurrent validity, convergent validity, etc.), but it's often necessary to measure for all of them so that your scale is as robust as possible. More information about validity here.
+
+Identifying and subsequently modifying or deleting items that aren't or the least related to your study topic is usually the first step in making sure that your scale is valid and internally consistent. It is almost impossible for researchers to design the "perfect" scale on the first try. In many cases, then, they will develop a lot of questions that are perceived to be relevant and functional then administer them to a representative sample to determine if there are any necessary changes. This process is often referred to as **item reduction analysis**.
+
+To understand the theoretical basis of this, let's turn our attention in the next section to two theories: Classical Test Theory (CTT) and Item Response Theory (IRT).
+

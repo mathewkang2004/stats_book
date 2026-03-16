@@ -1,0 +1,343 @@
+# Correlations {#sec-item-to-item}
+
+```{r}
+#| echo: false
+
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+source("_common.R")
+```
+
+```{r}
+#| echo: false
+#| out-width: "75%"
+
+knitr::include_graphics("images/scientist.jpeg", dpi = 270)
+```
+
+**Item-to-item correlations** (also called **inter-item correlations**) measure the strength and direction of the relationship between individual items within a scale. Finding inter-item correlations has several advantages. First, it assesses **internal consistency**, or whether different items aimed at the same construct produce similar results. In other words, we’re asking ourselves: do all items in the scale yield similar, consistent answers? Second, it identifies any "bad" items that should be deleted. So far, we asked participants during the think-aloud debrief whether they had any particular issues with our survey. This, alone, isn't reliable since they may have forgotten perceived problems as they were taking it. Also, they could have forgone expressing any issues, even though we explicitly told them not to. Finding correlations within their responses can actually do a decent job of telling us, which I deconstruct here.
+
+
+
+Inter-item correlations serve as the foundation for determining if our survey instrument is actually measuring linguistic indifference or just a random collection of unrelated attitudes. But, remember that whether the results we get from this is actually trustworthy depends entirely on the power of the pilot study itself (see @sec-statistical-power if you haven't yet). Therefore, always take the interpretations you get from this with a grain of salt. Inter-item correlations should only be used to give us hints on potentially flawed items, not as a definitive guide.
+
+## A Helpful Recap: Pearson's $r$
+
+<center>***Feel free to skip this part if you already went over this in class.***</center>\
+
+All correlations in an inter-item correlation analysis is based on Pearson's $r$. **Pearson's $r$** for **true populations**, in math terms, is the covariance of two random variables divided by the product of their standard deviations:
+
+$$
+\rho_{X,Y} = \frac{Cov(X,Y)}{\sigma_{X}\sigma_{Y}}
+$$
+
+If you don't remember what covariance is, it's simply the joint variance between two random variables. In math, this is expressed as the expected value (mean) of the product of their deviations from their individual expected values:
+
+$$
+Cov(X,Y) = E[(X-E[X])(Y-E[Y])]
+$$
+
+It's much easier to understand this if we put it another way using the linearity of expectations. Recall that expected values are linear operators (like summation operators $\sum$), so we can take advantage of this property to derive covariance differently:
+
+$$
+Cov(X,Y) = E[XY] - E[X]E[Y]
+$$
+
+::: {.callout-tip collapse="true"}
+## The proof for covariance
+
+$$
+\begin{aligned}
+Cov(X,Y) &= E[(X - E[X]) (Y - E[Y])] \\
+&= E[XY - XE[Y] - E[X]Y + E[X]E[Y]] \\
+&= E[XY] - E[X]E[Y] - E[X]E[Y] + E[X]E[Y] \\
+&= E[XY] - E[X]E[Y]
+\end{aligned}
+$$
+:::
+
+Also, recall that standard deviation ($\sigma$) is the measure of variation about the mean, which is represented as:
+
+$$
+\sigma = \sqrt{E[X^2] - (E[X])^2}
+$$
+In math terms, the standard deviation is the square root of the difference between the mean of the squares and the square of the mean.
+
+::: {.callout-tip collapse="true"}
+## The proof for standard deviation
+
+$$
+\begin{aligned}
+Var(X) &= E[(X-\mu)^2] \\
+&= E[X^2 - 2X\mu + \mu^2] \\
+&= E[X^2] - E[2X\mu] + E[\mu^2] \\
+&= E[X^2] - 2E[X\mu] + \mu^2 \\
+&= E[X^2] - 2(E[X])^2 + (E[X])^2 \\
+&= E[X^2] - (E[X])^2 \\
+&= \sqrt{E[X^2] - (E[X])^2} = \sigma
+\end{aligned}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Doesn't make sense?
+
+Imagine a potluck where three people bring square-shaped trays of brownies of different side lengths. Imagine you take all the brownies, crumble them up, and spread them back out into three identical square trays. The mean is the side length of *one* "average brownie" that you just made. The area of that single "average brownie" is **the square of the mean**: we care about this because, in our potluck example, it represents what the area would be if every single person had brought the exact same average-sized brownie.
+
+Now, imagine a different scenario. Before anyone eats anything, we measure the side length of every individual brownie and calculate the area of each one. We add up all of these individual areas and find the average area per person, or the **the mean of the squares**.
+
+Even though they sound the same, the important distinction between the two is that the mean of the squares will ***always*** be greater than the square of the mean. This is because the mean of the squares gives more "weight" to the big brownies. If one person brings a massive 10-inch brownie and another brings a tiny 2-inch brownie, the mean of the squares feels the impact of that massive area much more than the square of the mean does.
+
+Let's try a numerical example to show that this is true: person A brings a 2-inch brownie, person B brings a 4-inch brownie, and person C brings a 6-inch brownie. Let's define a discrete random variable $X$ as the side length of a randomly selected brownie:
+
+$$
+X = \{a, b, c\} = \{2, 4, 6\}
+$$
+Since we're randomly picking from 3 people, the probability of picking a specific size can be written as:
+
+$$
+P(X=x_i) = \frac{1}{3} \text{ for } i=1,2,3
+$$
+The square of the mean, then, is just the expected value squared:
+
+$$
+(E[X])^2 = (2 \cdot \frac{1}{3} + 4 \cdot \frac{1}{3} + 6 \cdot \frac{1}{3})^2 = 4^2 = 16
+$$
+
+The mean of the squares is the probability multiplied by the brownie side lengths squared:
+
+$$
+E[X^2] = (2)^2 \cdot \frac{1}{3} + (4)^2 \cdot \frac{1}{3} + (6)^2 \cdot \frac{1}{3} = 18.67 > 16 = (E[X]^2)
+$$
+Variance ($Var(X) = E[X^2] - (E[X])^2$) tells us that if every brownie at the potluck is exactly the same size, the two numbers will be identical and the variability will be zero. The bigger the gap between these two numbers, the more "un-standard" our brownie potluck is.
+
+*So why use standard deviation instead of variance?* Remember the units. In our 3-person potluck, both $E[X^2]$ and $(E[X])^2$ are in inches squared, so the difference is telling us the variation of the area of the brownies, NOT the side lengths. If we were interested in the variation of the side lengths, taking the square root of the variance (hence standard deviation!) undoes the squared unit!
+:::
+
+Combining all of these elements, we can deconstruct the formula for $\rho$, the correlation coefficient, so that it looks like this:
+
+$$
+\rho_{X,Y} = \frac{E[XY] - E[X]E[Y]}{\sqrt{E[X^2] - (E[X])^2} \sqrt{E[Y^2] - (E[Y]^2)}}
+$$
+Intuitively, the $E[XY]$ term tells us how well the two random variables pair together. If they pair well (e.g., big candies and high sugar content), then this term will be huge. On the other hand, the $E[X]E[Y]$ term is the product if the random variables had nothing to do with each other (i.e., they're independent). Candies and sugar aren't independent at all, so this term would be small to zero in that case.
+
+The denominator just serves as a standardizer: if we switched our units from inches to millimeters, for example, the correlation coefficient would explode! And, of course, variation of our sample matters, too. There is massive variation in candy sizes around the world, but say the sugar content is exactly the same for all of them (one of the standard deviations is zero). Our correlation coefficient is undefined because if sugar content never changes, you can't say "as candy size increases, sugar increases." Sugar never increases! 
+
+The notation of Pearson's $r$ for **samples** is slightly different, but important to discuss. For a sample size $n$ with individual sample points $x_i$ and $y_i$, the formula is as follows:
+
+$$
+r_{xy} = \frac{\sum^n_{i=1} (x_i - \overline{x})(y_i - \overline{y})}{\sqrt{\sum^n_{i=1}(x_i-\overline{x})^2}\sqrt{\sum^n_{i=1}(y_i-\overline{y})^2}}
+$$
+
+where $\overline{x}$ and $\overline{y}$ are the sample means. Recall that the sample mean is just the individual sample points divided by the sample size. Also, recall that the summation operator is linear like expected values. Since sample size $n$ is a constant, we can actually re-arrange the standard formula to make it look like this:
+
+$$
+r_{xy} = \frac{n\sum x_iy_i - \sum x_i \sum y_i}{\sqrt{n\sum x^2_i - (\sum x_i)^2}\sqrt{n\sum y^2_i - (\sum y_i)^2}}
+$$
+Notice how it's almost identical to the population formula. But, intuitively, this tells us two things. The first thing is that, for a population, we would have had to find the average ($E[X]$ and $E[Y]$), then subtract these averages from every individual's data to find the correlation. For samples, we can just find the running totals $\sum x_i$ and $\sum y_i$ to get the correlation, which is fast and easy.
+
+But, there's a caveat to this, which brings up my second point. Depending on the numbers involved, our calculations can sometimes be numerically unstable. For our study, though, we actually don't have to worry about this, so I won't talk about it here. I only talk about the sample formula to tell you how sample size and our participant's data fits into the calculations when we find correlations.
+
+## Cronbach's $\alpha$
+
+**Cronbach's alpha**, also known as **coefficient alpha**, is a reliability coefficient and a measure of internal consistency of tests and measures. **Reliability** is the overall consistency of a measure, and is analogous to precision. A measure is said to have a high reliability if it produces similar results under consistent conditions. A core tenet of research is that the results have to be **reproducible**: someone investigating our research should be able to copy our methods and get consistent results. Otherwise, low reliability raises major red flags as to whether our methods measured what they were supposed to measure. 
+
+```{r}
+#| echo: false
+#| out-width: "75%"
+
+knitr::include_graphics("images/reliability.png", dpi = 270)
+```
+
+Reliability is mathematically defined as one minus the error score variance divded by the observed score variance. In simpler terms, it is the ratio of "true" information to "observed" information:
+
+$$
+\rho_{XX'} = (1-\frac{\sigma^2_E}{\sigma^2_X})
+$$
+Where $\sigma^2_E$ is the error variance (the "noise") and $\sigma^2_X$ is the total spread of scores we actually see. Intuitively, reliability is just 1 minus the percentage of the test that is just random noise and errors. The less noise, the smaller $\sigma^2_E$ becomes, the more reliable the test. But, we can never know what $\sigma^2_E$ is in the real world because we'll never know exactly what the "true" information is. Cronbach's alpha gives an estimation using the individual items in our scale:
+
+$$
+\alpha = \frac{k}{k-1}(1-\frac{\sum^k_{i=1}\sigma^2_{y_i}}{\sigma^2_X})
+$$
+Where $k$ is the number of items on our scale and $\sum \sigma^2_{y_i}$ is the sum of the variances of each individual item. The logic of this math is that, when you add up several items to get a total score, the total variance ($\sigma^2_X$) is actually made of two things: the individual variances and covariances. If the items are measuring the same thing (the true score), they should "move together" (high covariance). Otherwise, if they don't move together, they are just noise (error). $\sum \sigma^2_{y_i}$ acts as the estimate for error. The covariances act as the estimate for the true score.
+
+::: {.callout-tip collapse="true"}
+## The mathematical proof
+
+Recall that for any random variable $X$, the variance is defined as the expected square deviation from its mean ($\mu$):
+
+$$
+\sigma^2_X = E[(X-\mu_X)^2]
+$$
+In a test, the total score $X$ is the sum of individual items $y_1, y_2, \cdots, y_k$:
+
+$$
+X = \sum^k_{i=1} y_i
+$$
+If we substituted $X$ into the variance formula, we get this:
+
+$$
+\sigma^2_X = E[(\sum^k_{i=1} y_i - E[\sum^k_{i=1} y_i])^2]
+$$
+Remember that the expectation of a sum is the sum of expectations (review this if you need to). So we can group each item with its own mean:
+
+$$
+\sigma^2_X = E[(\sum^k_{i=1} (y_i - \mu_i))^2]
+$$
+
+When you square a sum (e.g., $(a+b+c)^2$), you get the squares of each term PLUS the products of every possible pair, which looks like this:
+
+$$
+(\sum^k_{i=1} z_i)^2 = \sum^k_{i=1} z_i^2 + \sum_{i \neq j} z_iz_j
+$$
+
+Applying this same logic to our variance formula:
+
+$$
+\sigma^2_X = E[\sum^k_{i=1} (y_i - \mu_i)^2 + \sum_{i \neq j} (y_i - \mu_i)(y_j-\mu_j)]
+$$
+Expectations are linear operators so move $E$ inside the sums:
+
+$$
+\sigma^2_X = \sum^k_{i=1} E[(y_i-\mu_i)^2] + \sum_{i \neq j}E[(y_i-\mu_i)(y_j-\mu_j)]
+$$
+
+Notice how $E[(y_i-\mu_i)^2]$ is just the variance and $E[(y_i-\mu_i)(y_j-\mu_j)]$ is the covariance between item $i$ and item $j$. Therefore, the variance equation is:
+
+$$
+\sigma^2_X = \sum^k_{i=1} \sigma^2_{y_i} + \sum_{i \neq j} \sigma_{y_iy_j}
+$$
+:::
+
+Notice how Cronbach's alpha is really just a fancy tug-of-war. If the items on our scale don't relate to each other well, the $\sum \sigma^2_{y_i}$ term becomes larger, and Cronbach's alpha becomes smaller. On the other hand, as the correlation between items increases, the $\sigma^2_X$ term and Cronbach's alpha both increase. If you haven't guessed already, finding Cronbach's alpha for our pilot test makes up the entire item-total correlation analysis, so it's very simple.
+
+But, there are a few downsides to this approach. One is that Cronbach's alpha only shows the reliability of the entire set of items: if we get a low Cronbach's alpha (say, 0.4), then we won't know which items specifically are causing the problem. Also, Cronbach's alpha can be somewhat of a poor indicator of reliability if we have a lot of items. Cronbach's alpha will almost always increase the more items we have (from the $\frac{k}{k-1}$ term), unless there are really "bad" items that don't correlate at all with the rest of the scale. This is why we analyze inter-item correlations to find the missing pieces of the puzzle.
+
+Cronbach's alpha is always between 0 and 1, but it's helpful to know what value of Cronbach's alpha is considered "good" for our study. It differs by the type and characteristics of the study, but for our pilot test, a range between 0.4 and 0.6 will be considered optimal. Anything above 0.90 is questionable because that indicates multicollinearity (too similar items). Conversely, anything less than 0.3 indicates low reliability, which is unacceptable. But, since our pilot test has so few participants, 
+
+| $\alpha$ Range  | Interpretation  |
+|--------|--------|
+| $\geq 0.9$  | Questionable: potential multicollinearity 
+| 0.4 -- 0.6   | **Optimal**
+| $\leq 0.3$ | Poor reliability: unacceptable
+
+: Cronbach's $\alpha$ Ranges {.striped .hover}
+
+## Let's Go Straight Into Coding!
+
+We covered a lot of theoretical background in statistical power, but correlations are relatively simple to understand. Let's just hop straight into R Studio.
+
+In our power analysis, we used simulated data. Now that we have actual data to work with, let's use that instead. But, we're going to use different packages this time. Let's load them using `pacman` again:
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+# Load the package libraries
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(tidyverse, psych, corrplot, janitor)
+
+# Load in data
+raw_data <- read_csv("data/ling-data.csv")
+```
+
+Let's walk through what each package does real quick. First, `tidyverse` is a collection of other packages, including `dplyr` and `ggplot2` that we used in our power analysis. It is *the* most popular package in R because it offers an easier coding syntax than base-R. So, you'll use it pretty much all the time. Next, `psych` is a package used specifically for psychometric studies like ours. Since we have reverse-coded items, the package offers convenient tools to flip them and find the survey's internal consistency. Lastly, `janitor` is a package that provides some simple functions to clean data much more efficiently than base-R. This will also be used somewhat frequently in the data cleaning process.
+
+Focusing back on the code, check your environment pane for `raw_data`. Notice how the dataset has a few glaring issues. We'll get more into cleaning the data later, but let's isolate our focus to two problems: the first row just repeats the questions back to us and the second row is the import id. We don't want either of these so let's get rid of them:
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+# Remove the first 2 rows and standardize the column headers
+clean_data <- raw_data[-c(1,2), ] %>% # '%>%' is a pipe
+  clean_names() # standardize the headers
+```
+
+We use a simple function to achieve this, with an added bonus. The `df[rows, columns]` function (df = dataframe) is used to subset data. When we put a minus sign before the row numbers, it tells R to drop those specific rows. Since we're not dropping any columns, the "columns" field is left blank with a space. The `%>%` at the end is known as a **pipe**, which comes from the `tidyverse` package. This allows us to perform multiple operations on an object in a sequence, similar to a conveyor belt. Keep in mind that pipes run the code from top-to-bottom, so functions can't be put in randomly. Lastly, the `clean_names()` function, from the `janitor` package, converts all column headers to lowercase, replaces spaces with underscores, removes special characters, and renames duplicates. This matters for our dataset because Qualtrics tends to capitalize some column headers and not for others. This function eliminates the need for us to go back to the dataset to find how a specific column of interest was formatted, since R is case-sensitive. If you check `clean_data`, the first two rows from before should be gone and the column headers should look standardized!
+
+Next, notice how the responses for our items appear as "Strongly Disagree," "Disagree", etc. Let's codify these to numbers for our correlations analysis. Don't worry about the reverse-coded items; the `psych` package will take care of that for us.
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+# Define the 7-point Likert mapping
+likert_scale <- c(
+  "Strongly Disagree" = 1,
+  "Disagree" = 2,
+  "Somewhat Disagree" = 3,
+  "Neither Agree nor Disagree" = 4,
+  "Somewhat Agree" = 5,
+  "Agree" = 6,
+  "Strongly Agree" = 7
+)
+```
+
+Now we have to isolate our "clean" dataset to only include the 18 items. We can make a new dataframe that ignores all other columns:
+
+```{r, results='hide', echo=TRUE, message=FALSE}
+# Select the 18 items only (QID5, QID8, and QID10 series)
+items_only <- clean_data %>%
+  select(starts_with("qid5_"), starts_with("qid8_"), starts_with("qid10_")) %>%
+  # Apply our likert scale numbers from before to this new dataset
+  mutate(across(everything(), ~as.numeric(likert_scale[.x]))) %>%
+  # Rename the QID series because it's too confusing
+  rename_with(~ paste0("item_", seq_along(.)), everything()) %>%
+  # Drop observations with at least 1 NA value (fix this later)
+  drop_na()
+```
+
+Here, we used just two simple functions from the `tidyverse` package to achieve this. The `select()` function filters a large dataset to only the columns we care about. Notice that in `clean_data`, our 18 items either start with "qid5_", "qid8_", or "qid10_" with a corresponding number. So, `starts_with()` should be pretty straightforward. The `mutate()` function changes, or mutates, every single column (across everything) that we just selected. `~as.numeric(likert_scale[.x])` is a bit complex, but let's break it down. `.x` is another way of saying "the current cell R is looking at." `likert_scale[.x]` looks up the student's answer (e.g., "Strongly Agree") in the `likert_scale` list we created earlier. It finds that "Strongly Agree" matches with 7. `as.numeric()` changes the resulting 7 to a numeric integer for us to calculate things since R originally sees all CSV data as characters, or text.
+
+Next, let's perform calculations for item-total correlations. The `psych` package makes this incredibly easy. We'll interpret our results later. Let's just make sure we have something to analyze first:
+
+```{r, echo= TRUE, message = TRUE}
+# Cronbach's Alpha Calculation
+reliability <- psych::alpha(items_only, check.keys = TRUE) # 'check.keys = TRUE' flips reverse-coded items
+```
+
+The function `alpha()` is straightforward: it measures the Cronbach's $alpha$. `check.keys = TRUE` calculates the correlation between every item and the total score of the scale. If an item has a correlation that is opposite of the rest, the function detects it as a likely reverse-coded item and flips it. This system works well in the vast majority of cases, but isn't perfect. We'll check if the function flipped all reverse-coded items properly later.
+
+It's helpful to read the message at the bottom. "smc" stands for Squared Multiple Correlation, and is an estimate of how much 1 item can be predicted by all the other items in our scale. In a perfect world, a squared correlation should always be between 0 and 1. But, given that our sample size is so small that there are more items than participants, the underlying matrix math is unstable. This results in "impossible" negative numbers (`smcs < 0`). But, the `psych` package does us a favor by setting these impossible negative values to 0 so it can finish the calculation. Does that mean our Cronbach's alpha is, in itself, unreliable? Probably, and the function is likely going to return a slightly conservative Cronbach's alpha (lower than it truly is). But, like I said, it's still useful in that it gives us *directional hints* for our report, so we won't ditch calculating it entirely.
+
+Let's see what the function calculated for us:
+
+```{r, echo = TRUE, message = TRUE}
+print(reliability)
+```
+
+I know it's a lot, but if we focused on a couple things, this actually gives us an incredible amount of information.
+
+First, at the very top, `raw_alpha` is the Cronbach's alpha for the entire set of items. Second, in the "Item statistics" section, `r.drop` tells us how well an item correlates with the total score (including the item itself). `raw.r`tells us the correlation between an item and the sum of the other 17 items, and is often called the "corrected" item-total correlation. This is useful for knowing whether the item on its own correaltes with the rest of the scale if we took it out entirely.
+
+Third, the "Reliability if an item is dropped" section tells us exactly that. Lastly, the "Non missing response frequency for each item" section shows us the frequency of responses for each item, which is helpful to find floor and ceiling effects. For our study, a **floor effect** is when too many people pick "Strongly Disagree." A **ceiling effect** is the opposite: too many people pick "Strongly Agree." In either case, this indicates our scale is not sensitive enough or lacks a sufficient range of options.
+
+Items marked with a `-` sign are what the function perceives to be reverse-coded items. In our study, items 4, 9, 12, and 14 are reverse-coded, so the function is short of finding two correctly. This means that we have to go back to the data cleaning process and make it *explicitly clear* that these are reverse-coded. We can do this by just subtracting the scores by 8 (so 1 -> 7, 2 -> 6, etc.):
+
+```{r, echo = TRUE, message = TRUE}
+items_only <- clean_data %>%
+  select(starts_with("qid5_"), starts_with("qid8_"), starts_with("qid10_")) %>%
+  mutate(across(everything(), ~as.numeric(likert_scale[.x]))) %>%
+  rename_with(~ paste0("item_", seq_along(.)), everything()) %>%
+  # The manual flip of the reverse-coded items
+  mutate(across(c(item_4, item_9, item_12, item_14), ~ 8 - .)) %>%
+  drop_na()
+
+# We run alpha WITHOUT check.keys
+# Since we already flipped the reverse-coded items
+reliability <- psych::alpha(items_only, check.keys = FALSE)
+
+print(reliability)
+```
+
+Last, but not least, let's perform a calculation for the inter-item correlations. We'll make a correlation matrix so it's easier to analyze:
+
+```{r, echo = TRUE, message = TRUE}
+# Correlation Matrix
+cor_matrix <- cor(items_only, use = "pairwise.complete.obs")
+
+# Visualize the matrix
+corrplot(cor_matrix,
+         method = "color",
+         type = "upper",
+         order = "hclust",
+         addCoef.col = "black",
+         number.cex = 0.6,
+         tl.cex = 0.7,
+         diag = FALSE,
+         title = "Inter-Item Correlation Matrix",
+         mar = c(0,0,1,0))
+```
+
+And that's it for the code!
